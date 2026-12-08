@@ -402,6 +402,35 @@ h1 em{display:block;font-size:1.06em}
 @media (max-width:900px){.santa svg{width:96px}.santa-bubble{display:none}}
 @media (max-width:640px){.santa{left:2%;opacity:.9}.santa svg{width:78px}}
 
+/* Дед Мороз идёт по экрану */
+.santa-walk{position:fixed;left:0;bottom:6px;z-index:30;pointer-events:none;will-change:transform;
+  animation:walkX 40s linear infinite;opacity:0}
+.santa-walk svg{width:clamp(70px,6vw,96px);height:auto;display:block;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+.santa-walk .bob{animation:bobW .62s ease-in-out infinite alternate;transform-origin:50% 100%}
+.santa-walk .leg-l{transform-box:fill-box;transform-origin:50% 14%;animation:stepL .62s ease-in-out infinite alternate}
+.santa-walk .leg-r{transform-box:fill-box;transform-origin:50% 14%;animation:stepR .62s ease-in-out infinite alternate}
+@keyframes stepL{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes stepR{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
+@keyframes walkX{
+  0%{transform:translate3d(-24vw,0,0);opacity:0}
+  2%{opacity:1}
+  36%{transform:translate3d(114vw,0,0);opacity:1}
+  39%{opacity:0}
+  100%{transform:translate3d(114vw,0,0);opacity:0}
+}
+@keyframes bobW{
+  from{transform:translateY(0) rotate(-1.8deg)}
+  to{transform:translateY(-5px) rotate(1.8deg)}
+}
+@media (max-width:900px){
+  .santa-walk{bottom:88px}
+  .santa-walk svg{width:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  .santa-walk{display:none!important}
+}
+
 /* ============ TYPE SCALE (крупнее текст) ============ */
 body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
 .lead{font-size:clamp(16.5px,.55vw + 15px,20px);line-height:1.6}
@@ -906,10 +935,14 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
       <polygon points="186,30 191,46 208,46 195,56 200,72 186,62 172,72 177,56 164,46 181,46" fill="#FFD24A"/>
 
       <!-- ноги -->
-      <rect x="70" y="296" width="40" height="13" rx="6" fill="url(#fur)"/>
-      <rect x="112" y="296" width="40" height="13" rx="6" fill="url(#fur)"/>
-      <rect x="72" y="304" width="38" height="30" rx="11" fill="#3A2116"/>
-      <rect x="112" y="304" width="38" height="30" rx="11" fill="#3A2116"/>
+      <g class="leg-l">
+        <rect x="70" y="296" width="40" height="13" rx="6" fill="url(#fur)"/>
+        <rect x="72" y="304" width="38" height="30" rx="11" fill="#3A2116"/>
+      </g>
+      <g class="leg-r">
+        <rect x="112" y="296" width="40" height="13" rx="6" fill="url(#fur)"/>
+        <rect x="112" y="304" width="38" height="30" rx="11" fill="#3A2116"/>
+      </g>
 
       <!-- руки -->
       <path d="M62 168c-13 7-19 27-15 47l6 24c2 8 10 12 18 10 8-2 12-10 10-18l-6-26c-2-11 0-21 5-29z" fill="url(#coat)"/>
@@ -1064,6 +1097,22 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
     }
   }
   if(!RM){ drawGarland('garlandSvg'); drawGarland('garlandSvg2'); makeSnow(); }
+
+  /* ---------- Дед Мороз, который идёт по экрану ---------- */
+  function startSantaWalk(){
+    var src = document.querySelector('.santa svg');
+    if(!src) return;
+    var walker = document.createElement('div');
+    walker.className = 'santa-walk';
+    walker.setAttribute('aria-hidden','true');
+    var bob = document.createElement('div');
+    bob.className = 'bob';
+    bob.appendChild(src.cloneNode(true));
+    walker.appendChild(bob);
+    document.body.appendChild(walker);
+  }
+  if(!RM){ startSantaWalk(); }
+
 
   /* ---------- header + progress + bar ---------- */
   var header = document.getElementById('header');
