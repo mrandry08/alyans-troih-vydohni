@@ -407,6 +407,18 @@ h1 em{display:block;font-size:1.06em}
   animation:walkX 24s linear infinite;opacity:0}
 .santa-walk svg{width:clamp(70px,6vw,96px);height:auto;display:block;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+.santa-walk .hop{animation:hop 24s linear infinite;transform-origin:50% 100%;will-change:transform}
+@keyframes hop{
+  0%,33%{transform:translateY(0) scaleY(1)}
+  34.2%{transform:translateY(2px) scaleY(.93)}
+  36%{transform:translateY(-26px) scaleY(1.05)}
+  38.2%{transform:translateY(0) scaleY(1)}
+  40%,57%{transform:translateY(0) scaleY(1)}
+  58.2%{transform:translateY(2px) scaleY(.93)}
+  60.6%{transform:translateY(-34px) scaleY(1.06)}
+  63.2%{transform:translateY(0) scaleY(1)}
+  100%{transform:translateY(0) scaleY(1)}
+}
 .santa-walk .bob{animation:bobW 1.35s ease-in-out infinite alternate;transform-origin:50% 100%}
 .santa-walk .leg-l{transform-box:fill-box;transform-origin:50% 14%;animation:stepL 1.35s ease-in-out infinite alternate}
 .santa-walk .leg-r{transform-box:fill-box;transform-origin:50% 14%;animation:stepR 1.35s ease-in-out infinite alternate}
@@ -1125,10 +1137,13 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
     var walker = document.createElement('div');
     walker.className = 'santa-walk';
     walker.setAttribute('aria-hidden','true');
+    var hop = document.createElement('div');
+    hop.className = 'hop';
     var bob = document.createElement('div');
     bob.className = 'bob';
     bob.appendChild(src.cloneNode(true));
-    walker.appendChild(bob);
+    hop.appendChild(bob);
+    walker.appendChild(hop);
     document.body.appendChild(walker);
   }
   if(!RM){ startSantaWalk(); }
