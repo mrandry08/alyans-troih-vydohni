@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Предприниматель, выдохни! - новогодний ужин 17 декабря, Екатеринбург</title>
-<meta name="description" content="17 декабря, 17:00-22:00, ROOM CAFE, Екатеринбург. Новогодний ужин для предпринимателей: три инструмента, истории, танцы и шампанское. 1 500 ₽, ужин включён.">
+<meta name="description" content="17 декабря, 17:00-22:00, ROOM CAFE, Екатеринбург. Новогодний ужин для предпринимателей: три инструмента, истории, танцы и шампанское. 2 500 ₽, ужин включён.">
 <meta property="og:title" content="Предприниматель, выдохни! - новогодний ужин своих">
-<meta property="og:description" content="17 декабря, 17:00-22:00, ROOM CAFE, Екатеринбург. Ужин, истории, танцы и шампанское. 1 500 ₽.">
+<meta property="og:description" content="17 декабря, 17:00-22:00, ROOM CAFE, Екатеринбург. Ужин, истории, танцы и шампанское. 2 500 ₽.">
 <meta property="og:image" content="https://events.zhukovkapital.ru/vyhodni/img/afisha.jpg">
 <meta property="og:url" content="https://events.zhukovkapital.ru/vyhodni/">
 <meta property="og:type" content="website">
@@ -391,6 +391,17 @@ h1 em{display:block;font-size:1.06em}
 .final h2 em::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.14em;border-radius:4px;
   background:linear-gradient(90deg,var(--red),var(--yellow));opacity:.75}
 .hero-badge b{color:#FF8F9E;font-weight:700}
+/* Дед Мороз */
+.santa{position:absolute;left:3.5%;bottom:0;z-index:1;display:flex;align-items:flex-end;pointer-events:none}
+.santa svg{width:clamp(104px,13vw,172px);height:auto;display:block;filter:drop-shadow(0 16px 28px rgba(0,0,0,.55))}
+.santa-bubble{position:absolute;left:86%;bottom:66%;transform:rotate(-5deg);white-space:nowrap;
+  background:linear-gradient(135deg,#FFF4D8,var(--yellow) 70%,#E9B93A);color:#2A1206;
+  font-family:var(--font-b);font-size:12px;font-weight:700;letter-spacing:.02em;
+  padding:8px 14px;border-radius:14px 14px 14px 4px;box-shadow:0 14px 30px -16px rgba(0,0,0,.8)}
+.santa-bubble::after{content:"";position:absolute;left:6px;bottom:-7px;width:0;height:0;border:7px solid transparent;border-top-color:var(--yellow);border-right:0}
+@media (max-width:900px){.santa svg{width:96px}.santa-bubble{display:none}}
+@media (max-width:640px){.santa{left:2%;opacity:.9}.santa svg{width:78px}}
+
 /* ============ TYPE SCALE (крупнее текст) ============ */
 body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
 .lead{font-size:clamp(16.5px,.55vw + 15px,20px);line-height:1.6}
@@ -574,7 +585,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
         <div class="hero-meta">
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>ROOM CAFE, Щорса 107</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 часов праздника</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg><b>1 500 ₽</b>, ужин включён</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg><b>2 500 ₽</b>, ужин включён</span>
         </div>
       </div>
 
@@ -598,7 +609,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
       <div class="fact"><small>Дата</small><b>17 декабря</b><span>2026, четверг</span></div>
       <div class="fact"><small>Время</small><b>17:00-22:00</b><span>Пять часов</span></div>
       <div class="fact"><small>Место</small><b>ROOM CAFE</b><span>Щорса 107, Екатеринбург</span></div>
-      <div class="fact"><small>Цена</small><b>1 500 ₽</b><span>Ужин включён</span></div>
+      <div class="fact"><small>Цена</small><b>2 500 ₽</b><span>Ужин включён</span></div>
     </div>
   </div>
 </section>
@@ -661,7 +672,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
       <div class="tl-item reveal"><div class="tl-time">18:55 - 19:15</div><div class="tl-body"><h3>Рождение коалиции</h3><p>Объявляем союз и проект, который стартует в январе.</p></div></div>
       <div class="tl-item reveal"><div class="tl-time">19:15 - 19:45</div><div class="tl-body"><h3>Ужин</h3><p>Едим, знакомимся, разговариваем без программы.</p><span class="tl-tag yellow">ужин</span></div></div>
       <div class="tl-item reveal"><div class="tl-time">19:45 - 20:20</div><div class="tl-body"><h3>Истории без фильтров</h3><p>Гости рассказывают про победы, провалы и выводы.</p></div></div>
-      <div class="tl-item reveal"><div class="tl-time">20:20 - 20:40</div><div class="tl-body"><h3>Новогодний интерактив</h3><p>Квиз, шуточные прогнозы и тосты за новый год.</p><span class="tl-tag red">праздник</span></div></div>
+      <div class="tl-item reveal"><div class="tl-time">20:20 - 20:40</div><div class="tl-body"><h3>Новогодний интерактив</h3><p>Квиз, прогнозы, тосты и Дед Мороз с подарками.</p><span class="tl-tag red">праздник</span></div></div>
       <div class="tl-item reveal"><div class="tl-time">20:40 - 22:00</div><div class="tl-body"><h3>Танцы и шампанское</h3><p>Музыка, фото и обнимашки. Финал в 22:00.</p></div></div>
     </div>
   </div>
@@ -758,7 +769,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
         <h2>Стол накрыт.<br><em>Место для вас</em></h2>
         <p class="lead"><span class="hl">Мест немного</span>: это ужин за столами, а не зал на двести человек. Оставьте заявку, мы свяжемся и всё расскажем.</p>
         <div class="price">
-          <div class="price-num">1 500<span>₽</span></div>
+          <div class="price-num">2 500<span>₽</span></div>
           <div class="price-txt"><b>участие в вечере</b><span>Ужин, шампанское, welcome-зона и вся программа</span></div>
         </div>
         <div class="mini-cards">
@@ -792,7 +803,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-        <p class="micro">1 500 ₽, ужин включён. Оплата после подтверждения брони.</p>
+        <p class="micro">2 500 ₽, ужин включён. Оплата после подтверждения брони.</p>
       </form>
     </div>
   </div>
@@ -853,7 +864,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
       </div>
 
       <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Что входит в 1 500 ₽?<i aria-hidden="true"></i></button>
+        <button class="faq-q" aria-expanded="false">Что входит в 2 500 ₽?<i aria-hidden="true"></i></button>
         <div class="faq-a"><p>Фуршет и шампанское, ужин, все выступления, коалиция, интерактивы, музыка и танцы. Доплачивать за программу не нужно.</p></div>
       </div>
 
@@ -878,6 +889,63 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
     </svg>
   </div>
   <div class="final-year" aria-hidden="true">2027</div>
+  <div class="santa" aria-hidden="true">
+    <div class="santa-bubble">С наступающим!</div>
+    <svg viewBox="0 0 220 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="coat" x1="110" y1="150" x2="110" y2="305" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#E84359"/><stop offset="1" stop-color="#9C0E24"/>
+        </linearGradient>
+        <linearGradient id="fur" x1="110" y1="60" x2="110" y2="320" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6DCD1"/>
+        </linearGradient>
+      </defs>
+
+      <!-- посох -->
+      <rect x="183" y="66" width="7" height="248" rx="3.5" fill="#8B5A2B"/>
+      <polygon points="186,30 191,46 208,46 195,56 200,72 186,62 172,72 177,56 164,46 181,46" fill="#FFD24A"/>
+
+      <!-- ноги -->
+      <rect x="70" y="296" width="40" height="13" rx="6" fill="url(#fur)"/>
+      <rect x="112" y="296" width="40" height="13" rx="6" fill="url(#fur)"/>
+      <rect x="72" y="304" width="38" height="30" rx="11" fill="#3A2116"/>
+      <rect x="112" y="304" width="38" height="30" rx="11" fill="#3A2116"/>
+
+      <!-- руки -->
+      <path d="M62 168c-13 7-19 27-15 47l6 24c2 8 10 12 18 10 8-2 12-10 10-18l-6-26c-2-11 0-21 5-29z" fill="url(#coat)"/>
+      <path d="M158 168c13 7 19 25 17 45l-4 28c-1 8-9 13-17 11-8-2-12-10-11-18l4-28c1-11-1-23-6-30z" fill="url(#coat)"/>
+      <rect x="56" y="228" width="32" height="13" rx="6.5" fill="url(#fur)"/>
+      <rect x="152" y="222" width="30" height="12" rx="6" fill="url(#fur)" transform="rotate(-8 167 228)"/>
+      <circle cx="73" cy="248" r="10.5" fill="#FBF7F2"/>
+      <circle cx="176" cy="208" r="10" fill="#FBF7F2"/>
+
+      <!-- шуба -->
+      <path d="M66 158c0-18 88-18 88 0l12 130c1 10-6 16-16 16H70c-10 0-17-6-16-16z" fill="url(#coat)"/>
+      <rect x="52" y="286" width="116" height="20" rx="10" fill="url(#fur)"/>
+      <rect x="101" y="158" width="18" height="140" rx="9" fill="url(#fur)"/>
+      <rect x="56" y="220" width="108" height="16" rx="4" fill="#E9B93A"/>
+      <rect x="98" y="216" width="24" height="24" rx="5" fill="#FFD24A" stroke="#8B5A2B" stroke-width="2"/>
+
+      <!-- борода и лицо -->
+      <ellipse cx="110" cy="134" rx="37" ry="49" fill="url(#fur)"/>
+      <ellipse cx="110" cy="104" rx="28" ry="26" fill="#F3C9A6"/>
+      <circle cx="99" cy="99" r="3.2" fill="#2A1206"/>
+      <circle cx="121" cy="99" r="3.2" fill="#2A1206"/>
+      <path d="M92 90c4-3 10-3 14 0" stroke="#FBF7F2" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M114 90c4-3 10-3 14 0" stroke="#FBF7F2" stroke-width="3.6" stroke-linecap="round"/>
+      <ellipse cx="110" cy="113" rx="7.5" ry="6" fill="#E59A78"/>
+      <path d="M94 119c6-4 11-4 16 0 5-4 10-4 16 0-4 6-10 9-16 9s-12-3-16-9z" fill="#FBF7F2"/>
+      <ellipse cx="92" cy="110" rx="5" ry="3.5" fill="#EE9A82" opacity=".45"/>
+      <ellipse cx="128" cy="110" rx="5" ry="3.5" fill="#EE9A82" opacity=".45"/>
+
+      <!-- шапка -->
+      <path d="M82 82 108 20c2-6 8-6 10 0l26 62z" fill="#C41E33"/>
+      <rect x="76" y="74" width="68" height="17" rx="8.5" fill="url(#fur)"/>
+      <circle cx="113" cy="18" r="9" fill="url(#fur)"/>
+      <polygon points="110,44 113,52 122,52 115,58 117,66 110,61 103,66 105,58 98,52 107,52" fill="#FFD24A" opacity=".95"/>
+    </svg>
+  </div>
+
   <svg class="bauble left" viewBox="0 0 60 120" aria-hidden="true">
     <line x1="30" y1="0" x2="30" y2="20" stroke="#F0C266" stroke-width="1.4" opacity=".6"/>
     <rect x="25" y="17" width="10" height="9" rx="3" fill="#F0C266"/>
@@ -892,11 +960,6 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
     <ellipse cx="21" cy="46" rx="8" ry="5" fill="#fff" opacity=".35"/>
     <defs><radialGradient id="gradYellow2" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6CF"/><stop offset=".55" stop-color="#FFD24A"/><stop offset="1" stop-color="#D9A51E"/></radialGradient></defs>
   </svg>
-  <svg class="tree t1 decor" viewBox="0 0 100 168" aria-hidden="true" style="opacity:.22">
-    <path d="M50 2 L74 44 L62 44 L84 88 L68 88 L94 140 L6 140 L32 88 L16 88 L38 44 L26 44 Z" fill="#144E38"/>
-    <path d="M50 2 L74 44 L62 44 L84 88 L68 88 L94 140 L50 140 Z" fill="#0F3F2C"/>
-    <circle cx="50" cy="34" r="3" fill="#FFD24A"/><circle cx="34" cy="72" r="3" fill="#E63B55"/>
-  </svg>
   <svg class="tree t2 decor" viewBox="0 0 100 168" aria-hidden="true" style="opacity:.18">
     <path d="M50 2 L74 44 L62 44 L84 88 L68 88 L94 140 L6 140 L32 88 L16 88 L38 44 L26 44 Z" fill="#144E38"/>
     <path d="M50 2 L74 44 L62 44 L84 88 L68 88 L94 140 L50 140 Z" fill="#0F3F2C"/>
@@ -904,7 +967,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
   </svg>
   <div class="wrap">
     <h2 class="reveal">17 декабря<br><em>17:00 - 22:00</em></h2>
-    <p class="lead reveal d1" style="text-align:center">ROOM CAFE, Щорса 107. Место за столом - 1 500 ₽, ужин и вся программа включены.</p>
+    <p class="lead reveal d1" style="text-align:center">ROOM CAFE, Щорса 107. Место за столом - 2 500 ₽, ужин и вся программа включены.</p>
     <div class="countdown reveal d2" id="countdown" aria-label="До начала вечера осталось">
       <div class="cd"><b id="cd-d">--</b><span>дней</span></div>
       <div class="cd"><b id="cd-h">--</b><span>часов</span></div>
