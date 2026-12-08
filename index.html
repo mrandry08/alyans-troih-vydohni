@@ -404,19 +404,21 @@ h1 em{display:block;font-size:1.06em}
 
 /* Дед Мороз идёт по экрану */
 .santa-walk{position:fixed;left:0;bottom:6px;z-index:30;pointer-events:none;will-change:transform;
-  animation:walkX 40s linear infinite;opacity:0}
+  animation:walkX 20s linear infinite;opacity:0}
 .santa-walk svg{width:clamp(70px,6vw,96px);height:auto;display:block;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
-.santa-walk .bob{animation:bobW .62s ease-in-out infinite alternate;transform-origin:50% 100%}
-.santa-walk .leg-l{transform-box:fill-box;transform-origin:50% 14%;animation:stepL .62s ease-in-out infinite alternate}
-.santa-walk .leg-r{transform-box:fill-box;transform-origin:50% 14%;animation:stepR .62s ease-in-out infinite alternate}
+.santa-walk .bob{animation:bobW 1.15s ease-in-out infinite alternate;transform-origin:50% 100%}
+.santa-walk .leg-l{transform-box:fill-box;transform-origin:50% 14%;animation:stepL 1.15s ease-in-out infinite alternate}
+.santa-walk .leg-r{transform-box:fill-box;transform-origin:50% 14%;animation:stepR 1.15s ease-in-out infinite alternate}
+.santa-walk .coat-body{fill:url(#coatBlue)}
+.santa-walk .hat-body{fill:url(#hatBlue)}
 @keyframes stepL{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes stepR{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
 @keyframes walkX{
   0%{transform:translate3d(-24vw,0,0);opacity:0}
-  2%{opacity:1}
-  36%{transform:translate3d(114vw,0,0);opacity:1}
-  39%{opacity:0}
+  1%{opacity:1}
+  97%{transform:translate3d(114vw,0,0);opacity:1}
+  98%{opacity:0}
   100%{transform:translate3d(114vw,0,0);opacity:0}
 }
 @keyframes bobW{
@@ -928,6 +930,12 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
         <linearGradient id="fur" x1="110" y1="60" x2="110" y2="320" gradientUnits="userSpaceOnUse">
           <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6DCD1"/>
         </linearGradient>
+        <linearGradient id="coatBlue" x1="110" y1="150" x2="110" y2="305" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#5D9BEA"/><stop offset="1" stop-color="#1B4B8F"/>
+        </linearGradient>
+        <linearGradient id="hatBlue" x1="110" y1="20" x2="110" y2="92" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#4C86D6"/><stop offset="1" stop-color="#173F7C"/>
+        </linearGradient>
       </defs>
 
       <!-- посох -->
@@ -945,19 +953,31 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
       </g>
 
       <!-- руки -->
-      <path d="M62 168c-13 7-19 27-15 47l6 24c2 8 10 12 18 10 8-2 12-10 10-18l-6-26c-2-11 0-21 5-29z" fill="url(#coat)"/>
-      <path d="M158 168c13 7 19 25 17 45l-4 28c-1 8-9 13-17 11-8-2-12-10-11-18l4-28c1-11-1-23-6-30z" fill="url(#coat)"/>
+      <path class="coat-body" d="M62 168c-13 7-19 27-15 47l6 24c2 8 10 12 18 10 8-2 12-10 10-18l-6-26c-2-11 0-21 5-29z" fill="url(#coat)"/>
+      <path class="coat-body" d="M158 168c13 7 19 25 17 45l-4 28c-1 8-9 13-17 11-8-2-12-10-11-18l4-28c1-11-1-23-6-30z" fill="url(#coat)"/>
       <rect x="56" y="228" width="32" height="13" rx="6.5" fill="url(#fur)"/>
       <rect x="152" y="222" width="30" height="12" rx="6" fill="url(#fur)" transform="rotate(-8 167 228)"/>
       <circle cx="73" cy="248" r="10.5" fill="#FBF7F2"/>
       <circle cx="176" cy="208" r="10" fill="#FBF7F2"/>
 
       <!-- шуба -->
-      <path d="M66 158c0-18 88-18 88 0l12 130c1 10-6 16-16 16H70c-10 0-17-6-16-16z" fill="url(#coat)"/>
+      <path class="coat-body" d="M66 158c0-18 88-18 88 0l12 130c1 10-6 16-16 16H70c-10 0-17-6-16-16z" fill="url(#coat)"/>
       <rect x="52" y="286" width="116" height="20" rx="10" fill="url(#fur)"/>
       <rect x="101" y="158" width="18" height="140" rx="9" fill="url(#fur)"/>
       <rect x="56" y="220" width="108" height="16" rx="4" fill="#E9B93A"/>
       <rect x="98" y="216" width="24" height="24" rx="5" fill="#FFD24A" stroke="#8B5A2B" stroke-width="2"/>
+
+      <!-- мешок с подарками -->
+      <g class="sack">
+        <rect x="36" y="226" width="22" height="20" rx="3" fill="#FFD24A"/>
+        <rect x="43" y="226" width="6" height="20" fill="#E63B55"/>
+        <rect x="36" y="234" width="22" height="6" fill="#E63B55"/>
+        <path d="M46 242c-3-9 4-16 11-16s14 7 11 16z" fill="#8E5A2B"/>
+        <path d="M22 260c-10 14-10 34 1 44 10 10 39 10 49 0 11-11 11-30 1-44z" fill="#B23A2E"/>
+        <path d="M30 272c10 8 28 8 38 0" stroke="#7E2318" stroke-width="2.6" fill="none" opacity=".5"/>
+        <rect x="30" y="250" width="44" height="10" rx="5" fill="#E9B93A"/>
+        <path d="M52 259c2 10 2 26 0 38" stroke="#7E2318" stroke-width="2" fill="none" opacity=".35"/>
+      </g>
 
       <!-- борода и лицо -->
       <ellipse cx="110" cy="134" rx="37" ry="49" fill="url(#fur)"/>
@@ -972,7 +992,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
       <ellipse cx="128" cy="110" rx="5" ry="3.5" fill="#EE9A82" opacity=".45"/>
 
       <!-- шапка -->
-      <path d="M82 82 108 20c2-6 8-6 10 0l26 62z" fill="#C41E33"/>
+      <path class="hat-body" d="M82 82 108 20c2-6 8-6 10 0l26 62z" fill="#C41E33"/>
       <rect x="76" y="74" width="68" height="17" rx="8.5" fill="url(#fur)"/>
       <circle cx="113" cy="18" r="9" fill="url(#fur)"/>
       <polygon points="110,44 113,52 122,52 115,58 117,66 110,61 103,66 105,58 98,52 107,52" fill="#FFD24A" opacity=".95"/>
