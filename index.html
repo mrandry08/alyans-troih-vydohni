@@ -404,16 +404,16 @@ h1 em{display:block;font-size:1.06em}
 
 /* Дед Мороз идёт по экрану */
 .santa-walk{position:fixed;left:0;bottom:6px;z-index:30;pointer-events:none;will-change:transform;
-  animation:walkX 20s linear infinite;opacity:0}
+  animation:walkX 24s linear infinite;opacity:0}
 .santa-walk svg{width:clamp(70px,6vw,96px);height:auto;display:block;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
-.santa-walk .bob{animation:bobW 1.15s ease-in-out infinite alternate;transform-origin:50% 100%}
-.santa-walk .leg-l{transform-box:fill-box;transform-origin:50% 14%;animation:stepL 1.15s ease-in-out infinite alternate}
-.santa-walk .leg-r{transform-box:fill-box;transform-origin:50% 14%;animation:stepR 1.15s ease-in-out infinite alternate}
+.santa-walk .bob{animation:bobW 1.35s ease-in-out infinite alternate;transform-origin:50% 100%}
+.santa-walk .leg-l{transform-box:fill-box;transform-origin:50% 14%;animation:stepL 1.35s ease-in-out infinite alternate}
+.santa-walk .leg-r{transform-box:fill-box;transform-origin:50% 14%;animation:stepR 1.35s ease-in-out infinite alternate}
 .santa-walk .coat-body{fill:url(#coatBlue)}
 .santa-walk .hat-body{fill:url(#hatBlue)}
-@keyframes stepL{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-@keyframes stepR{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
+@keyframes stepL{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+@keyframes stepR{from{transform:rotate(11deg)}to{transform:rotate(-11deg)}}
 @keyframes walkX{
   0%{transform:translate3d(-24vw,0,0);opacity:0}
   1%{opacity:1}
@@ -422,8 +422,8 @@ h1 em{display:block;font-size:1.06em}
   100%{transform:translate3d(114vw,0,0);opacity:0}
 }
 @keyframes bobW{
-  from{transform:translateY(0) rotate(-1.8deg)}
-  to{transform:translateY(-5px) rotate(1.8deg)}
+  from{transform:translate3d(-5px,0,0) rotate(-4.5deg)}
+  to{transform:translate3d(5px,-8px,0) rotate(4.5deg)}
 }
 @media (max-width:900px){
   .santa-walk{bottom:88px}
