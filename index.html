@@ -225,22 +225,26 @@ h1 em{display:block;font-size:1.06em}
 .tl-body p{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:52ch}
 .tl-tag{display:inline-block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-soft);border:1px solid var(--line-red);border-radius:100px;padding:3px 10px;margin-top:10px}
 
-/* ============ SPEAKERS ============ */
-.speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,20px)}
-.spk{position:relative;padding:clamp(22px,2.8vw,32px);border-radius:var(--r-lg);border:1px solid var(--line-soft);
+/* ============ PEOPLE ============ */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,20px);align-items:stretch}
+.person{position:relative;display:flex;flex-direction:column;padding:clamp(22px,2.8vw,30px);border-radius:var(--r-lg);border:1px solid var(--line-soft);
   background:linear-gradient(170deg,rgba(255,247,238,.055),rgba(255,247,238,.012));overflow:hidden;transform-style:preserve-3d;
   transition:border-color .45s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease);will-change:transform}
-.spk:hover{border-color:var(--line-red);box-shadow:0 30px 70px -40px #000}
-.spk::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--red));opacity:0;transition:opacity .5s var(--ease)}
-.spk:hover::before{opacity:.9}
+.person:hover{border-color:var(--line-red);box-shadow:0 30px 70px -40px #000}
+.person::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--red));opacity:0;transition:opacity .5s var(--ease)}
+.person:hover::before{opacity:.9}
+.person-top{display:flex;align-items:center;gap:14px}
 .avatar{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;flex:none;font-family:var(--font-d);font-size:25px;color:#1B0E11;font-weight:600;
   background:linear-gradient(140deg,var(--gold-hi),var(--gold-deep));box-shadow:0 10px 26px -12px rgba(240,194,102,.7);transform:translateZ(24px)}
-.spk-name{font-family:var(--font-d);font-size:27px;margin:20px 0 0;line-height:1.1}
-.spk-role{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin-top:8px;min-height:3.4em;line-height:1.7}
-.spk-title{font-family:var(--font-d);font-style:italic;font-size:20px;line-height:1.32;margin:12px 0 0;color:var(--ink);min-height:3.9em}
-.spk ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}
-.spk li{position:relative;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.5}
-.spk li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.person-name{font-family:var(--font-d);font-size:26px;line-height:1.05;margin:0}
+.person-role{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin:5px 0 0;line-height:1.5}
+.person-quote{font-family:var(--font-d);font-style:italic;font-size:19px;line-height:1.42;margin:18px 0 0;color:var(--ink)}
+.person-line{font-size:13.5px;line-height:1.55;color:var(--muted);margin:16px 0 0;margin-top:auto;padding-top:14px;border-top:1px solid var(--line-soft)}
+.person-line b{color:var(--yellow);font-weight:600}
+.guests{display:flex;gap:clamp(16px,3vw,34px);align-items:center;flex-wrap:wrap;margin-top:clamp(18px,2.5vw,26px);padding:clamp(20px,3vw,30px);
+  border:1px dashed rgba(255,210,74,.4);border-radius:var(--r);background:rgba(255,210,74,.06)}
+.guests-eyebrow{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);flex:none;margin:0}
+.guests-text{margin:0;color:#E8DDD4;font-size:15px;max-width:74ch;line-height:1.55}
 
 /* ============ COALITION ============ */
 .coalition{position:relative;border-radius:clamp(22px,3vw,32px);overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,rgba(142,11,30,.35),rgba(10,6,7,.45) 62%)}
@@ -264,18 +268,12 @@ h1 em{display:block;font-size:1.06em}
 .gain h3{font-size:19px;margin:14px 0 6px;font-weight:500;line-height:1.25}
 .gain p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
 
-/* ============ LEAD MAGNET ============ */
-.leadmag{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center;border:1px solid var(--line-red);border-radius:clamp(22px,3vw,32px);
-  padding:clamp(26px,4vw,54px);background:linear-gradient(135deg,rgba(255,210,74,.1),rgba(142,11,30,.24))}
-.leadmag h2{font-size:clamp(28px,3.4vw,44px)}
-.lm-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
-.lm-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#E8DDD4}
-.lm-list svg{width:18px;height:18px;flex:none;stroke:var(--yellow);margin-top:3px}
-.lm-note{margin-top:18px;font-size:12.8px;color:var(--muted);border-left:2px solid var(--red);padding-left:14px}
-.seats{text-align:center;padding:clamp(24px,3.4vw,36px);border-radius:var(--r-lg);border:1px dashed rgba(255,210,74,.45);background:rgba(10,6,7,.55)}
-.seats .big{font-family:var(--font-d);font-size:clamp(56px,9vw,84px);line-height:.9;color:var(--yellow);font-weight:600}
-.seats .big small{display:block;font-family:var(--font-b);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:12px;font-weight:400}
-.seats p{color:var(--muted);font-size:13px;margin:16px 0 20px}
+/* ============ SNOW + YEAR ============ */
+.snow{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-6vh;display:block;border-radius:50%;background:#FFF7EE;opacity:.55;animation:fall linear infinite;will-change:transform}
+@keyframes fall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx,18px),112vh,0)}}
+.final-year{position:absolute;left:50%;bottom:-3%;transform:translateX(-50%);font-family:var(--font-d);font-size:clamp(170px,28vw,400px);font-weight:600;line-height:.78;
+  color:rgba(255,210,74,.055);letter-spacing:.02em;pointer-events:none;z-index:0;user-select:none}
 
 /* ============ BOOK ============ */
 .book{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(26px,4vw,56px);align-items:start}
@@ -369,12 +367,8 @@ h1 em{display:block;font-size:1.06em}
 
 /* ============ RESPONSIVE ============ */
 @media (max-width:1080px){
-  .speakers{grid-template-columns:1fr}
-  .spk{display:grid;grid-template-columns:auto 1fr;gap:0 22px;align-items:start}
-  .spk .avatar{grid-row:1/4}
-  .spk-name{margin-top:0}
-  .spk-title,.spk ul,.spk-role{grid-column:2;min-height:0}
-  .spk-title{min-height:0;margin-top:10px}
+  .people{grid-template-columns:1fr}
+  .person-quote{font-size:18px}
   .gains{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){
@@ -391,7 +385,7 @@ h1 em{display:block;font-size:1.06em}
   .hero-float{left:auto;right:-14px;bottom:24px;padding:11px 15px}
   .hero-float b{font-size:22px}
   .facts-grid{grid-template-columns:1fr 1fr}
-  .why-grid,.leadmag,.book,.venue{grid-template-columns:1fr}
+  .why-grid,.book,.venue{grid-template-columns:1fr}
   .program-head{grid-template-columns:1fr;align-items:start}
   .pillars{grid-template-columns:1fr}
 }
@@ -403,9 +397,8 @@ h1 em{display:block;font-size:1.06em}
   .tl-item{grid-template-columns:1fr;gap:5px;padding:16px 0}
   .tl-time{font-size:12.5px}
   .gains{grid-template-columns:1fr}
-  .spk{display:block}
-  .spk .avatar{margin-bottom:16px}
-  .spk-title,.spk ul{grid-column:auto}
+  .person-top{gap:12px}
+  .final-year{font-size:clamp(130px,44vw,220px)}
   .hero-float{display:none}
   .facts-grid{grid-template-columns:1fr}
   .cd{min-width:70px;padding:11px 6px}
@@ -424,6 +417,7 @@ h1 em{display:block;font-size:1.06em}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1!important;transform:none!important}
   .aurora{display:none}
+  .snow{display:none}
   .progress{display:none}
   .bulb{opacity:1!important;transform:none!important}
 }
@@ -447,7 +441,7 @@ h1 em{display:block;font-size:1.06em}
   <nav class="nav" aria-label="Основная навигация">
     <a href="#about">О вечере</a>
     <a href="#program">Программа</a>
-    <a href="#speakers">Спикеры</a>
+    <a href="#people">Люди</a>
     <a href="#venue">Место</a>
   </nav>
   <a href="#book" class="btn">Забронировать
@@ -459,7 +453,7 @@ h1 em{display:block;font-size:1.06em}
 <div class="mobile-menu" id="mobileMenu">
   <a href="#about">О вечере</a>
   <a href="#program">Программа</a>
-  <a href="#speakers">Спикеры</a>
+  <a href="#people">Люди</a>
   <a href="#venue">Место</a>
   <a href="#book" class="btn">Забронировать</a>
 </div>
@@ -608,47 +602,47 @@ h1 em{display:block;font-size:1.06em}
   </div>
 </section>
 
-<!-- ================= SPEAKERS ================= -->
-<section class="section" id="speakers">
+<!-- ================= PEOPLE ================= -->
+<section class="section" id="people">
   <div class="wrap">
-    <div class="reveal" style="max-width:640px">
-      <p class="eyebrow">Три инструмента</p>
-      <h2>Не про себя.<br><em>Про ваши задачи.</em></h2>
+    <div class="reveal" style="max-width:700px">
+      <p class="eyebrow">Люди</p>
+      <h2>Три человека,<br><em>которые вас ждут</em></h2>
+      <p class="lead">Мы не агентство и не спикеры с конференций. Мы делаем бизнес в Екатеринбурге и собираем своих.</p>
     </div>
 
-    <div class="speakers mt-l">
-      <article class="spk reveal" data-tilt>
-        <div class="avatar">О</div>
-        <h3 class="spk-name">Ольга</h3>
-        <p class="spk-role">Потенциал и позиционирование</p>
-        <p class="spk-title">«Сначала разберись в себе»</p>
-        <ul>
-          <li>Где ваши сильные стороны, а где вы сами себе мешаете.</li>
-          <li>Как «Состав Личности» показывает новые направления.</li>
-        </ul>
+    <div class="people mt-l">
+      <article class="person reveal" data-tilt>
+        <div class="person-top">
+          <div class="avatar">О</div>
+          <div><h3 class="person-name">Ольга</h3><p class="person-role">Потенциал и позиционирование</p></div>
+        </div>
+        <p class="person-quote">«Год я разбирала с людьми, на что они опираются. Ответ почти всегда не там, где искали».</p>
+        <p class="person-line"><b>На вечере:</b> покажу, где ваша сила, а где вы сами себе мешаете.</p>
       </article>
 
-      <article class="spk reveal d1" data-tilt>
-        <div class="avatar">А</div>
-        <h3 class="spk-name">Андрей</h3>
-        <p class="spk-role">Автоматизация и системы</p>
-        <p class="spk-title">«Пусть бизнес работает»</p>
-        <ul>
-          <li>Что можно убрать из рутины без большой IT-системы.</li>
-          <li>Пример: неделя ручной работы стала 2-3 часами.</li>
-        </ul>
+      <article class="person reveal d1" data-tilt>
+        <div class="person-top">
+          <div class="avatar">А</div>
+          <div><h3 class="person-name">Андрей</h3><p class="person-role">Автоматизация и системы</p></div>
+        </div>
+        <p class="person-quote">«Люблю, когда бизнес работает сам. Тогда у собственника появляется время на жизнь».</p>
+        <p class="person-line"><b>На вечере:</b> покажу, что можно перестать делать руками.</p>
       </article>
 
-      <article class="spk reveal d2" data-tilt>
-        <div class="avatar">С</div>
-        <h3 class="spk-name">Света</h3>
-        <p class="spk-role">Продажи и партнёрства</p>
-        <p class="spk-title">«Идея не должна остаться идеей»</p>
-        <ul>
-          <li>Почему хорошие идеи не доходят до запуска.</li>
-          <li>Как найти людей, деньги и партнёров под проект.</li>
-        </ul>
+      <article class="person reveal d2" data-tilt>
+        <div class="person-top">
+          <div class="avatar">С</div>
+          <div><h3 class="person-name">Света</h3><p class="person-role">Продажи и партнёрства</p></div>
+        </div>
+        <p class="person-quote">«Я соединяю людей. Иногда для шага не хватает не денег, а нужного человека рядом».</p>
+        <p class="person-line"><b>На вечере:</b> расскажу, как идея находит партнёра и первых клиентов.</p>
       </article>
+    </div>
+
+    <div class="guests reveal d2">
+      <p class="guests-eyebrow">Кто будет за столами</p>
+      <p class="guests-text">Производство, стройка, торговля, услуги, эксперты. Люди, которые сами принимают решения и сами за них отвечают.</p>
     </div>
   </div>
 </section>
@@ -686,30 +680,6 @@ h1 em{display:block;font-size:1.06em}
       <div class="gain reveal d1"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg><h3>Три инструмента</h3><p>Рабочие приёмы от Ольги, Андрея и Светы.</p></div>
       <div class="gain reveal d2"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15.5 20c0-2.3 1.1-4.3 2.9-5.3"/></svg><h3>Новые знакомые</h3><p>Люди из бизнеса, с которыми легко говорить.</p></div>
       <div class="gain reveal d3"><svg viewBox="0 0 24 24"><path d="M8 3h8v4a4 4 0 01-8 0V3z"/><path d="M12 11v6M8 21h8M9 17h6"/></svg><h3>Праздник</h3><p>Шампанское, музыка, танцы и новогодний квиз.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= LEAD MAGNET ================= -->
-<section class="section" id="growth" style="padding-top:0">
-  <div class="wrap">
-    <div class="leadmag reveal">
-      <div>
-        <p class="eyebrow">Только для гостей</p>
-        <h2>«Точка роста»:<br><em>разбор бизнеса</em></h2>
-        <p class="lead">В январе бесплатно разберём с командой, где застрял ваш бизнес и что делать дальше. Возьмём 3-5 человек.</p>
-        <ul class="lm-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg><div>Разговор с командой, около 40 минут</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg><div>Найдём главную задачу и узкое место</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg><div>Подскажем следующий шаг</div></li>
-        </ul>
-        <p class="lm-note">Это не полный аудит и не обещание стратегии. Первый разбор, чтобы понять, куда смотреть.</p>
-      </div>
-      <div class="seats">
-        <div class="big">3-5<small>мест в январе</small></div>
-        <p>Берём мало участников, чтобы было полезно, а не конвейер.</p>
-        <a href="#book" class="btn btn-red">Оставить заявку</a>
-      </div>
     </div>
   </div>
 </section>
@@ -836,22 +806,26 @@ h1 em{display:block;font-size:1.06em}
 </section>
 
 <!-- ================= FINAL ================= -->
-<section class="final">
+<section class="final" id="final">
+  <div class="garland decor" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none" id="garlandSvg2">
+      <path d="M0 18 Q 260 84 520 44 T 980 44 Q 1220 84 1440 18" fill="none" stroke="#3A2A22" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="final-year" aria-hidden="true">2027</div>
   <svg class="bauble left" viewBox="0 0 60 120" aria-hidden="true">
     <line x1="30" y1="0" x2="30" y2="20" stroke="#F0C266" stroke-width="1.4" opacity=".6"/>
     <rect x="25" y="17" width="10" height="9" rx="3" fill="#F0C266"/>
-    <circle cx="30" cy="58" r="27" fill="#E63B55"/>
-    <circle cx="30" cy="58" r="27" fill="url(#gradRed)"/>
+    <circle cx="30" cy="58" r="27" fill="url(#gradRed2)"/>
     <ellipse cx="21" cy="46" rx="8" ry="5" fill="#fff" opacity=".3"/>
-    <defs><radialGradient id="gradRed" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FF9AA6"/><stop offset=".55" stop-color="#E63B55"/><stop offset="1" stop-color="#B0122A"/></radialGradient></defs>
+    <defs><radialGradient id="gradRed2" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FF9AA6"/><stop offset=".55" stop-color="#E63B55"/><stop offset="1" stop-color="#B0122A"/></radialGradient></defs>
   </svg>
   <svg class="bauble right" viewBox="0 0 60 120" aria-hidden="true">
     <line x1="30" y1="0" x2="30" y2="20" stroke="#F0C266" stroke-width="1.4" opacity=".6"/>
     <rect x="25" y="17" width="10" height="9" rx="3" fill="#E63B55"/>
-    <circle cx="30" cy="58" r="27" fill="#FFD24A"/>
-    <circle cx="30" cy="58" r="27" fill="url(#gradYellow)"/>
+    <circle cx="30" cy="58" r="27" fill="url(#gradYellow2)"/>
     <ellipse cx="21" cy="46" rx="8" ry="5" fill="#fff" opacity=".35"/>
-    <defs><radialGradient id="gradYellow" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6CF"/><stop offset=".55" stop-color="#FFD24A"/><stop offset="1" stop-color="#D9A51E"/></radialGradient></defs>
+    <defs><radialGradient id="gradYellow2" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6CF"/><stop offset=".55" stop-color="#FFD24A"/><stop offset="1" stop-color="#D9A51E"/></radialGradient></defs>
   </svg>
   <svg class="tree t1 decor" viewBox="0 0 100 168" aria-hidden="true" style="opacity:.22">
     <path d="M50 2 L74 44 L62 44 L84 88 L68 88 L94 140 L6 140 L32 88 L16 88 L38 44 L26 44 Z" fill="#144E38"/>
@@ -864,21 +838,22 @@ h1 em{display:block;font-size:1.06em}
     <circle cx="50" cy="34" r="3" fill="#FFD24A"/><circle cx="66" cy="76" r="3" fill="#E63B55"/>
   </svg>
   <div class="wrap">
-    <h2 class="reveal">За нас!<br><em>За новый год!</em></h2>
-    <p class="lead reveal d1" style="text-align:center">17 декабря, 17:00-22:00. ROOM CAFE, Щорса 107. Приходите, будем рады.</p>
-    <div class="final-actions reveal d2">
-      <a href="#book" class="btn">Забронировать место
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-    <div class="countdown reveal d3" id="countdown" aria-label="До начала вечера осталось">
+    <h2 class="reveal">17 декабря<br><em>17:00 - 22:00</em></h2>
+    <p class="lead reveal d1" style="text-align:center">ROOM CAFE, Щорса 107. Место за столом - 1 500 ₽, ужин и вся программа включены.</p>
+    <div class="countdown reveal d2" id="countdown" aria-label="До начала вечера осталось">
       <div class="cd"><b id="cd-d">--</b><span>дней</span></div>
       <div class="cd"><b id="cd-h">--</b><span>часов</span></div>
       <div class="cd"><b id="cd-m">--</b><span>минут</span></div>
       <div class="cd"><b id="cd-s">--</b><span>секунд</span></div>
     </div>
+    <div class="final-actions reveal d3">
+      <a href="#book" class="btn">Забронировать место
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
   </div>
 </section>
+</main>
 </main>
 
 <div class="bar" id="bar">
@@ -901,7 +876,7 @@ h1 em{display:block;font-size:1.06em}
       <nav class="foot-links" aria-label="Навигация в подвале">
         <a href="#about">О вечере</a>
         <a href="#program">Программа</a>
-        <a href="#speakers">Спикеры</a>
+        <a href="#people">Люди</a>
         <a href="#book">Участие</a>
       </nav>
     </div>
@@ -917,53 +892,50 @@ h1 em{display:block;font-size:1.06em}
   "use strict";
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- новогодняя гирлянда и бусики ---------- */
-  function drawGarland(){
-    var svg = document.getElementById('garlandSvg');
-    if(!svg) return;
-    var path = svg.querySelector('path');
-    var len = path.getTotalLength();
-    var colors = ['#FFD24A','#E63B55','#F0C266','#FFD24A','#FF6B7D'];
-    var count = 32;
-    for(var i=0;i<=count;i++){
-      var p = path.getPointAtLength(len * i / count);
-      var c = document.createElementNS('http://www.w3.org/2000/svg','circle');
-      c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', (p.y+3).toFixed(1));
-      c.setAttribute('r', '3.3');
-      c.setAttribute('fill', colors[i % colors.length]);
-      c.setAttribute('class','bulb');
-      c.style.animationDelay = (i * 0.13).toFixed(2) + 's';
-      c.style.filter = 'drop-shadow(0 0 6px ' + colors[i % colors.length] + ')';
-      svg.appendChild(c);
-      var s = document.createElementNS('http://www.w3.org/2000/svg','line');
-      s.setAttribute('x1', p.x.toFixed(1)); s.setAttribute('y1', p.y.toFixed(1));
-      s.setAttribute('x2', p.x.toFixed(1)); s.setAttribute('y2', (p.y+4).toFixed(1));
-      s.setAttribute('stroke','#4A3524'); s.setAttribute('stroke-width','1.2');
-      svg.insertBefore(s, c);
-    }
-  }
-  function drawBeads(id, offset){
+  /* ---------- новогодний декор: гирлянды и снег ---------- */
+  function drawGarland(id){
     var svg = document.getElementById(id);
     if(!svg) return;
-    var colors = ['#E63B55','#F0C266','#FFD24A','#E63B55','#B98F4E'];
-    var rows = 3;
-    for(var r=0;r<rows;r++){
-      var startX = 18 + r*14, startY = 4 + r*8;
-      var endX = 120 + r*26, endY = 290 + r*10;
-      var cx = startX + 40, cy = 190 + r*22;
-      for(var t=0;t<=14;t++){
-        var k = t/14;
-        var x = Math.pow(1-k,2)*startX + 2*(1-k)*k*cx + k*k*endX;
-        var y = Math.pow(1-k,2)*startY + 2*(1-k)*k*cy + k*k*endY;
-        var c = document.createElementNS('http://www.w3.org/2000/svg','circle');
-        c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1));
-        c.setAttribute('r', (2.6 + (t%3)*0.9).toFixed(1));
-        c.setAttribute('fill', colors[(t + r) % colors.length]);
-        svg.appendChild(c);
-      }
+    var path = svg.querySelector('path');
+    if(!path) return;
+    var len = path.getTotalLength();
+    var colors = ['#FFD24A','#E63B55','#F0C266','#FFD24A','#FF6B7D'];
+    var count = window.innerWidth < 640 ? 18 : 32;
+    for(var i=0;i<=count;i++){
+      var p = path.getPointAtLength(len * i / count);
+      var col = colors[i % colors.length];
+      var st = document.createElementNS('http://www.w3.org/2000/svg','line');
+      st.setAttribute('x1', p.x.toFixed(1)); st.setAttribute('y1', p.y.toFixed(1));
+      st.setAttribute('x2', p.x.toFixed(1)); st.setAttribute('y2', (p.y+3).toFixed(1));
+      st.setAttribute('stroke','#4A3524'); st.setAttribute('stroke-width','1.2');
+      svg.appendChild(st);
+      var c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', (p.y+3).toFixed(1));
+      c.setAttribute('r','3.3'); c.setAttribute('fill', col); c.setAttribute('class','bulb');
+      c.style.animationDelay = (i*0.13).toFixed(2)+'s';
+      c.style.filter = 'drop-shadow(0 0 6px '+col+')';
+      svg.appendChild(c);
     }
   }
-  if(!RM){ drawGarland(); }
+  function makeSnow(){
+    var layer = document.createElement('div');
+    layer.className = 'snow';
+    document.body.appendChild(layer);
+    var n = window.innerWidth < 640 ? 22 : 44;
+    for(var i=0;i<n;i++){
+      var f = document.createElement('i');
+      var size = 2 + Math.random()*4;
+      f.style.left = (Math.random()*100).toFixed(2)+'%';
+      f.style.width = size.toFixed(1)+'px';
+      f.style.height = size.toFixed(1)+'px';
+      f.style.opacity = (0.2 + Math.random()*0.45).toFixed(2);
+      f.style.animationDuration = (10 + Math.random()*14).toFixed(1)+'s';
+      f.style.animationDelay = (-Math.random()*20).toFixed(1)+'s';
+      f.style.setProperty('--dx', (Math.random()*120-60).toFixed(0)+'px');
+      layer.appendChild(f);
+    }
+  }
+  if(!RM){ drawGarland('garlandSvg'); drawGarland('garlandSvg2'); makeSnow(); }
 
   /* ---------- header + progress + bar ---------- */
   var header = document.getElementById('header');
