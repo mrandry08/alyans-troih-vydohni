@@ -365,6 +365,32 @@ h1 em{display:block;font-size:1.06em}
 .bar-txt span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 .bar .btn{padding:12px 20px;font-size:13px;white-space:nowrap}
 
+/* ============ ACCENTS ============ */
+.hl{background:linear-gradient(135deg,#FFE07A,var(--yellow) 60%,#E9B93A);color:#2A1206;font-weight:600;border-radius:5px;padding:.04em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:0 6px 18px -10px rgba(255,210,74,.8)}
+.hl-red{background:linear-gradient(135deg,#FF6B7D,var(--red) 60%,#B0122A);color:#FFF6EA;font-weight:600;border-radius:5px;padding:.04em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fact b{color:var(--yellow)}
+.fact:nth-child(4){background:linear-gradient(180deg,rgba(230,59,85,.1),rgba(10,6,7,.2))}
+.fact:nth-child(4) b{color:var(--yellow)}
+.tl-tag.red{background:var(--red);border-color:var(--red);color:#FFF3D6}
+.tl-tag.yellow{background:var(--yellow);border-color:var(--yellow);color:#2A1206}
+.tl-tag.soft{border-style:dashed}
+.poster .sticker{position:absolute;right:-14px;bottom:-14px;transform:rotate(6deg);z-index:3;
+  background:linear-gradient(135deg,#FF5B72,var(--red) 55%,#B0122A);color:#FFF6EA;
+  border:2px dashed rgba(255,247,238,.6);border-radius:12px;padding:10px 16px;
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;
+  box-shadow:0 16px 34px -14px rgba(230,59,85,.85);text-align:center}
+.poster .sticker small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.14em;opacity:.85;margin-top:3px}
+.cd{border-color:rgba(230,59,85,.5);border-top:2px solid var(--red);box-shadow:0 12px 30px -20px rgba(230,59,85,.9)}
+.cd b{text-shadow:0 0 18px rgba(255,210,74,.4)}
+.guests{border-color:rgba(230,59,85,.5);background:rgba(230,59,85,.07)}
+.guests-eyebrow{color:var(--red-soft)}
+.person-quote{position:relative}
+.person-quote::first-letter{color:var(--yellow)}
+.pillar .n{font-weight:600}
+.final h2 em{position:relative;display:inline-block}
+.final h2 em::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.14em;border-radius:4px;
+  background:linear-gradient(90deg,var(--red),var(--yellow));opacity:.75}
+.hero-badge b{color:#FF8F9E;font-weight:700}
 /* ============ TYPE SCALE (крупнее текст) ============ */
 body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
 .lead{font-size:clamp(16.5px,.55vw + 15px,20px);line-height:1.6}
@@ -538,7 +564,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
           <span class="line"><span style="transition-delay:.05s">Предприниматель,</span></span>
           <span class="line"><span style="transition-delay:.15s"><em>выдохни!</em></span></span>
         </h1>
-        <p class="hero-lead">Новогодний ужин для тех, кто весь год работал. Без докладов и отчётов. Ужин, истории, танцы и шампанское.</p>
+        <p class="hero-lead">Новогодний ужин для тех, кто весь год работал. Без докладов и отчётов. Ужин, истории, танцы и <span class="hl">шампанское</span>.</p>
         <div class="hero-actions">
           <a href="#book" class="btn">Забронировать место
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -558,6 +584,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
           <b>17.12</b>
           <small>2026<br>17:00-22:00</small>
         </div>
+        <div class="sticker">Ужин включён<small>и шампанское</small></div>
         <span class="poster-cap">Афиша вечера</span>
       </div>
     </div>
@@ -583,7 +610,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
       <div class="reveal left">
         <p class="eyebrow">Зачем идти</p>
         <h2>Год был разный.<br><em>Пора выдохнуть.</em></h2>
-        <p class="lead">Весь год вы решали, платили, запускали и спасали. 17 декабря можно просто прийти, поесть и поговорить с людьми, которые понимают.</p>
+        <p class="lead">Весь год вы решали, платили, запускали и спасали. 17 декабря можно <span class="hl">просто прийти</span>, поесть и поговорить с людьми, которые понимают.</p>
         <div class="mini-cards">
           <div class="mini">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h8"/></svg>
@@ -629,12 +656,12 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
     <div class="timeline">
       <div class="tl-item reveal"><div class="tl-time">17:00 - 17:30</div><div class="tl-body"><h3>Сбор гостей</h3><p>Фуршет, шампанское, музыка и первые знакомства.</p></div></div>
       <div class="tl-item reveal"><div class="tl-time">17:30 - 17:45</div><div class="tl-body"><h3>Открытие: «Ну что, дожили!»</h3><p>Ведущий и идея вечера. Без длинных речей.</p></div></div>
-      <div class="tl-item reveal"><div class="tl-time">17:45 - 18:15</div><div class="tl-body"><h3>«Год был разный»</h3><p>Карточки: что оставить в прошлом году, а что забрать.</p><span class="tl-tag">без публичных разборов</span></div></div>
-      <div class="tl-item reveal"><div class="tl-time">18:15 - 18:55</div><div class="tl-body"><h3>Три инструмента</h3><p>Ольга, Андрей и Света - по 10 минут. Только рабочие приёмы.</p><span class="tl-tag">деловая часть</span></div></div>
+      <div class="tl-item reveal"><div class="tl-time">17:45 - 18:15</div><div class="tl-body"><h3>«Год был разный»</h3><p>Карточки: что оставить в прошлом году, а что забрать.</p><span class="tl-tag soft">без публичных разборов</span></div></div>
+      <div class="tl-item reveal"><div class="tl-time">18:15 - 18:55</div><div class="tl-body"><h3>Три инструмента</h3><p>Ольга, Андрей и Света - по 10 минут. Только рабочие приёмы.</p><span class="tl-tag red">деловая часть</span></div></div>
       <div class="tl-item reveal"><div class="tl-time">18:55 - 19:15</div><div class="tl-body"><h3>Рождение коалиции</h3><p>Объявляем союз и проект, который стартует в январе.</p></div></div>
-      <div class="tl-item reveal"><div class="tl-time">19:15 - 19:45</div><div class="tl-body"><h3>Ужин</h3><p>Едим, знакомимся, разговариваем без программы.</p><span class="tl-tag">ужин</span></div></div>
+      <div class="tl-item reveal"><div class="tl-time">19:15 - 19:45</div><div class="tl-body"><h3>Ужин</h3><p>Едим, знакомимся, разговариваем без программы.</p><span class="tl-tag yellow">ужин</span></div></div>
       <div class="tl-item reveal"><div class="tl-time">19:45 - 20:20</div><div class="tl-body"><h3>Истории без фильтров</h3><p>Гости рассказывают про победы, провалы и выводы.</p></div></div>
-      <div class="tl-item reveal"><div class="tl-time">20:20 - 20:40</div><div class="tl-body"><h3>Новогодний интерактив</h3><p>Квиз, шуточные прогнозы и тосты за новый год.</p><span class="tl-tag">праздник</span></div></div>
+      <div class="tl-item reveal"><div class="tl-time">20:20 - 20:40</div><div class="tl-body"><h3>Новогодний интерактив</h3><p>Квиз, шуточные прогнозы и тосты за новый год.</p><span class="tl-tag red">праздник</span></div></div>
       <div class="tl-item reveal"><div class="tl-time">20:40 - 22:00</div><div class="tl-body"><h3>Танцы и шампанское</h3><p>Музыка, фото и обнимашки. Финал в 22:00.</p></div></div>
     </div>
   </div>
@@ -680,7 +707,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
 
     <div class="guests reveal d2">
       <p class="guests-eyebrow">Кто будет за столами</p>
-      <p class="guests-text">Производство, стройка, торговля, услуги, эксперты. Люди, которые сами принимают решения и сами за них отвечают.</p>
+      <p class="guests-text">Производство, стройка, торговля, услуги, эксперты. Люди, которые <span class="hl">сами принимают решения</span> и сами за них отвечают.</p>
     </div>
   </div>
 </section>
@@ -729,7 +756,7 @@ body{font-size:clamp(16px,.45vw + 15px,18px);line-height:1.66}
       <div class="reveal left">
         <p class="eyebrow">Участие</p>
         <h2>Стол накрыт.<br><em>Место для вас</em></h2>
-        <p class="lead">Мест немного: это ужин за столами, а не зал на двести человек. Оставьте заявку, мы свяжемся и всё расскажем.</p>
+        <p class="lead"><span class="hl">Мест немного</span>: это ужин за столами, а не зал на двести человек. Оставьте заявку, мы свяжемся и всё расскажем.</p>
         <div class="price">
           <div class="price-num">1 500<span>₽</span></div>
           <div class="price-txt"><b>участие в вечере</b><span>Ужин, шампанское, welcome-зона и вся программа</span></div>
