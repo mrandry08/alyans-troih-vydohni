@@ -322,15 +322,18 @@ h1{font-size:clamp(42px,5.6vw,86px);line-height:.98;max-width:12ch}
 @keyframes perchIdle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
 h2{position:relative}\n.perch svg{height:100%;width:auto;display:block}
 .runner{position:fixed;z-index:30;pointer-events:none;will-change:transform;opacity:0}
-.runner.to-right{left:0;animation:walkR var(--dur,28s) linear infinite;animation-delay:var(--delay,0s)}
-.runner.to-left{right:0;animation:walkL var(--dur,28s) linear infinite;animation-delay:var(--delay,0s)}
+.runner.to-right{left:0}
+.runner.to-left{right:0}
+.runner.active.to-right{animation:walkR var(--dur,18s) linear 1 both}
+.runner.active.to-left{animation:walkL var(--dur,18s) linear 1 both}
 .runner svg{width:var(--size,72px);height:auto;display:block;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
 .runner .bob{animation:bobW 1.35s ease-in-out infinite alternate;transform-origin:50% 100%}
-.runner .hop{animation:hop var(--dur,28s) linear infinite;transform-origin:50% 100%}
+.runner .hop{transform-origin:50% 100%}
+.runner.active .hop{animation:hop var(--dur,18s) linear 1 both}
 .runner .leg-l{transform-box:fill-box;transform-origin:50% 14%;animation:stepL 1.35s ease-in-out infinite alternate}
 .runner .leg-r{transform-box:fill-box;transform-origin:50% 14%;animation:stepR 1.35s ease-in-out infinite alternate}
-@keyframes walkR{0%{transform:translate3d(-26vw,0,0);opacity:0}1%{opacity:1}97%{transform:translate3d(116vw,0,0);opacity:1}98%{opacity:0}100%{transform:translate3d(116vw,0,0);opacity:0}}
-@keyframes walkL{0%{transform:translate3d(26vw,0,0);opacity:0}1%{opacity:1}97%{transform:translate3d(-116vw,0,0);opacity:1}98%{opacity:0}100%{transform:translate3d(-116vw,0,0);opacity:0}}
+@keyframes walkR{0%{transform:translate3d(-26vw,0,0);opacity:1}100%{transform:translate3d(116vw,0,0);opacity:1}}
+@keyframes walkL{0%{transform:translate3d(26vw,0,0);opacity:1}100%{transform:translate3d(-116vw,0,0);opacity:1}}
 @keyframes bobW{from{transform:translate3d(-5px,0,0) rotate(-4.5deg)}to{transform:translate3d(5px,-8px,0) rotate(4.5deg)}}
 @keyframes hop{0%,33%{transform:translateY(0) scaleY(1)}34.2%{transform:translateY(2px) scaleY(.93)}36%{transform:translateY(-26px) scaleY(1.05)}38.2%{transform:translateY(0) scaleY(1)}40%,57%{transform:translateY(0) scaleY(1)}58.2%{transform:translateY(2px) scaleY(.93)}60.6%{transform:translateY(-34px) scaleY(1.06)}63.2%{transform:translateY(0) scaleY(1)}100%{transform:translateY(0) scaleY(1)}}
 @keyframes stepL{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
@@ -870,26 +873,42 @@ h2{position:relative}\n.perch svg{height:100%;width:auto;display:block}
   }
   perch();
 
-  /* ---------- фигурки бегают по экрану ---------- */
+  /* ---------- фигурки бегают по экрану: по одной ---------- */
   function startRunners(){
     var cfg = [
-      {k:'santaRed', dir:'to-right', dur:30, delay:0,  size:'clamp(64px,5.2vw,88px)', cls:'r1'},
-      {k:'bunny',    dir:'to-left',  dur:36, delay:7,  size:'clamp(48px,4vw,68px)',   cls:'r2'},
-      {k:'squirrel', dir:'to-right', dur:42, delay:15, size:'clamp(44px,3.6vw,62px)', cls:'r3'},
-      {k:'snowman',  dir:'to-left',  dur:48, delay:24, size:'clamp(56px,4.6vw,76px)', cls:'r4'}
+      {k:'santaRed', dir:'to-right', dur:19, size:'clamp(64px,5.2vw,88px)', cls:'r1'},
+      {k:'bunny',    dir:'to-left',  dur:16, size:'clamp(48px,4vw,68px)',   cls:'r2'},
+      {k:'squirrel', dir:'to-right', dur:15, size:'clamp(44px,3.6vw,62px)', cls:'r3'},
+      {k:'snowman',  dir:'to-left',  dur:21, size:'clamp(56px,4.6vw,76px)', cls:'r4'}
     ];
+    var nodes = [];
     cfg.forEach(function(c){
       var r = document.createElement('div');
       r.className = 'runner ' + c.dir + ' ' + c.cls;
       r.setAttribute('aria-hidden','true');
       r.style.setProperty('--dur', c.dur + 's');
-      r.style.setProperty('--delay', c.delay + 's');
       r.style.setProperty('--size', c.size);
       var hop = document.createElement('div'); hop.className = 'hop';
       var bob = document.createElement('div'); bob.className = 'bob';
       bob.innerHTML = CRITTERS[c.k];
       hop.appendChild(bob); r.appendChild(hop); document.body.appendChild(r);
+      nodes.push({el:r, dur:c.dur});
     });
+
+    var idx = 0;
+    function next(){
+      var item = nodes[idx % nodes.length];
+      idx++;
+      var el = item.el;
+      el.classList.remove('active');
+      void el.offsetWidth;
+      el.classList.add('active');
+      setTimeout(function(){
+        el.classList.remove('active');
+        setTimeout(next, 1800 + Math.random()*2200);
+      }, item.dur * 1000 + 200);
+    }
+    setTimeout(next, 1200);
   }
   if(!RM) startRunners();
 
