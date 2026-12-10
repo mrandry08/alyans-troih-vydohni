@@ -186,6 +186,10 @@ h1 em{font-style:italic;color:var(--gold);font-weight:400}
 .prow{display:flex;justify-content:space-between;gap:12px;font-size:15px}
 .prow span{color:var(--muted)}
 .prow b{font-weight:500}
+.pay-btn{width:100%;margin-top:16px}
+.pay-status{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--muted);min-height:1px}
+.pay-status.ok{color:var(--gold-hi)}
+.pay-status.err{color:#FFC2C9}
 .deadline{display:inline-block;margin-top:16px;padding:7px 14px;border:1px dashed rgba(227,188,124,.5);border-radius:100px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .form-card{padding:clamp(18px,2.8vw,30px);border:1px solid rgba(242,194,79,.22);border-radius:18px;background:rgba(255,200,140,.05)}
 .field{margin-bottom:13px}
@@ -502,6 +506,10 @@ h2{position:relative}
             <div class="prow"><span>Место</span><b>Ресторан в центре города</b></div>
           </div>
           <span class="deadline">Бронь до 15.12</span>
+          <button type="button" class="btn pay-btn" id="payBtn">Оплатить 2 500 ₽
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="pay-status" id="payStatus" role="status" aria-live="polite"></p>
         </div>
       </div>
 
@@ -781,6 +789,49 @@ h2{position:relative}
       if(!open){ item.classList.add('open'); q.setAttribute('aria-expanded','true'); a.style.maxHeight=a.scrollHeight+'px'; }
     });
   });
+
+  /* ---------- оплата ---------- */
+  var payBtn = document.getElementById('payBtn');
+  var payStatus = document.getElementById('payStatus');
+  function payText(t, cls){ if(payStatus){ payStatus.className = 'pay-status ' + (cls || ''); payStatus.textContent = t; } }
+
+  if(payBtn){
+    payBtn.addEventListener('click', function(){
+      payBtn.disabled = true;
+      var old = payBtn.innerHTML;
+      payBtn.textContent = 'Открываем оплату...';
+      payText('');
+      var ref = '';
+      try { ref = sessionStorage.getItem('vh_ref') || ''; } catch(e) {}
+      fetch('/pay-api/pay?ref=' + encodeURIComponent(ref), {method: 'POST'})
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if(d && d.formUrl){ location.href = d.formUrl; return; }
+          throw new Error(d && d.error ? d.error : 'no url');
+        })
+        .catch(function(){
+          payBtn.disabled = false;
+          payBtn.innerHTML = old;
+          payText('Оплата онлайн сейчас недоступна. Оставьте заявку в форме ниже - пришлём ссылку на оплату.', 'err');
+        });
+    });
+  }
+
+  /* результат возврата с оплаты */
+  try {
+    var qp = new URLSearchParams(location.search);
+    if(qp.get('paid') === '1' && qp.get('order')){
+      var ord = qp.get('order');
+      payText('Проверяем оплату...');
+      fetch('/pay-api/status?order=' + encodeURIComponent(ord))
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if(d && d.paid) payText('Спасибо! Оплата получена. Место за вами - детали пришлём в мессенджер.', 'ok');
+          else payText('Платёж обрабатывается. Если деньги списались - место за вами, мы свяжемся.', '');
+        })
+        .catch(function(){ payText('Платёж обрабатывается, мы проверим и свяжемся.', ''); });
+    }
+  } catch(e) {}
 
   /* ---------- форма ---------- */
   var form=document.getElementById('bookForm'), status=document.getElementById('formStatus');
