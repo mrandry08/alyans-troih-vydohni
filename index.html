@@ -101,10 +101,52 @@ h2{font-size:clamp(28px,3.8vw,46px)}
 
 /* ============ HERO ============ */
 .hero{position:relative;padding:clamp(80px,9vh,104px) 0 clamp(10px,2vw,20px)}
-.hero-poster{margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(242,194,79,.4);
-  box-shadow:0 50px 100px -50px rgba(0,0,0,.95),0 0 90px -50px rgba(242,194,79,.55)}
+.hero-poster{margin:0;border-radius:18px;overflow:hidden;border:2px solid rgba(242,194,79,.55);position:relative;
+  box-shadow:inset 0 0 0 1px rgba(20,6,10,.5),0 50px 100px -50px rgba(0,0,0,.95),0 0 110px -40px rgba(242,194,79,.75)}
 .hero-poster img{width:100%;height:auto;display:block}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(16px,2.4vw,26px)}
+
+
+/* ============ НОВОГОДНИЙ ДЕКОР ============ */
+.curtains{position:fixed;inset:0;z-index:0;pointer-events:none}
+.curtains::before,.curtains::after{content:"";position:absolute;top:0;bottom:0;width:clamp(60px,9vw,150px);opacity:.75}
+.curtains::before{left:0;background:linear-gradient(90deg,rgba(140,12,34,.85),rgba(92,7,20,.4) 55%,transparent)}
+.curtains::after{right:0;background:linear-gradient(270deg,rgba(140,12,34,.85),rgba(92,7,20,.4) 55%,transparent)}
+.hero{overflow:visible}
+.hero .wrap{position:relative}
+.hero-poster .bulbs{position:absolute;left:16px;right:16px;height:9px;z-index:5;pointer-events:none;
+  display:flex;align-items:center;justify-content:space-between}
+.hero-poster .bulbs i{display:block;width:5px;height:5px;border-radius:50%;background:#FFF6E2;
+  box-shadow:0 0 9px 2px rgba(255,214,120,.9);animation:bulbTw 2.8s ease-in-out infinite}
+@keyframes bulbTw{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
+.hero-poster .bulbs.top{top:7px}
+.hero-poster .bulbs.bot{bottom:7px}
+.baubles{position:absolute;inset:0;z-index:5;pointer-events:none}
+width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#FFF0CC 0%,#F2C24F 38%,#C0243A 78%,#6B0A1C 100%);
+  box-shadow:0 0 26px -6px rgba(242,194,79,.85),inset -4px -6px 10px rgba(0,0,0,.35);
+  transform-origin:50% -50px;animation:swing 7s ease-in-out infinite}
+.bauble::before{content:"";position:absolute;left:50%;top:-64px;width:1px;height:64px;
+  background:linear-gradient(180deg,rgba(242,194,79,0),rgba(242,194,79,.55));transform:translateX(-50%)}
+.bauble::after{content:"";position:absolute;left:50%;top:-7px;width:9px;height:7px;border-radius:2px;
+  background:linear-gradient(180deg,#FFE2A3,#B9893B);transform:translateX(-50%)}
+.bauble.b1{left:6%;animation-delay:-.4s}
+.bauble.b2{left:50%;width:26px;height:26px;top:-76px;animation-delay:-2.2s;animation-duration:8.5s}
+.bauble.b2::before{top:-76px;height:76px}
+.bauble.b3{right:7%;width:30px;height:30px;top:-52px;animation-delay:-4s;animation-duration:6.2s}
+.bauble.b3::before{top:-52px;height:52px}
+
+.sparkle{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF0CC;
+  box-shadow:0 0 10px 3px rgba(255,214,120,.85);animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.15)}}
+
+@media (max-width:900px){
+  .garland{top:-12px;height:44px;opacity:1}
+  .garland svg{height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sparkle{animation:none!important;display:none}
+}
 
 /* ============ COUNTDOWN ============ */
 .countdown-bar{padding:0 0 clamp(10px,1.6vw,16px)}
@@ -285,7 +327,9 @@ h2{position:relative}
   .bar{display:flex}
   .footer{padding-bottom:90px}
   .hero{padding:74px 0 6px}
-  .hero-poster{border-radius:14px}
+  .hero-poster{border-radius:14px;border-width:1.5px}
+  .hero-poster .bulbs{left:10px;right:10px;height:7px;background-size:15px 7px}
+  .curtains::before,.curtains::after{width:26px;opacity:.4}
   .hero-actions{margin-top:16px}
   .hero-actions .btn{width:100%}
   .section{padding:clamp(26px,4.5vw,40px) 0}
@@ -330,6 +374,7 @@ h2{position:relative}
 </head>
 <body>
 <div class="glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span></div>
+<div class="curtains" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -368,6 +413,8 @@ h2{position:relative}
 <section class="hero">
   <div class="wrap">
     <figure class="hero-poster reveal">
+      <span class="bulbs top" aria-hidden="true"></span>
+      <span class="bulbs bot" aria-hidden="true"></span>
       <img src="img/hero-poster.jpg" width="1600" height="1078" fetchpriority="high"
            alt="Предприниматель, выдохни! Предновогодний ужин своих. 17 декабря">
     </figure>
@@ -657,14 +704,14 @@ h2{position:relative}
     var path = svg.querySelector('path'); if(!path) return;
     var len = path.getTotalLength();
     var colors = ['#E3BC7C','#C0243A','#F3DDAE','#D8455A'];
-    var count = window.innerWidth < 640 ? 16 : 28;
+    var count = window.innerWidth < 640 ? 18 : 32;
     for(var i=0;i<=count;i++){
       var p = path.getPointAtLength(len*i/count), col = colors[i%colors.length];
       var c = document.createElementNS('http://www.w3.org/2000/svg','circle');
       c.setAttribute('cx',p.x.toFixed(1)); c.setAttribute('cy',(p.y+3).toFixed(1));
-      c.setAttribute('r','3'); c.setAttribute('fill',col); c.setAttribute('class','bulb');
+      c.setAttribute('r','4.2'); c.setAttribute('fill',col); c.setAttribute('class','bulb');
       c.style.animationDelay=(i*0.14).toFixed(2)+'s';
-      c.style.filter='drop-shadow(0 0 5px '+col+')';
+      c.style.filter='drop-shadow(0 0 7px '+col+') drop-shadow(0 0 14px '+col+')';
       svg.appendChild(c);
     }
   }
@@ -682,7 +729,31 @@ h2{position:relative}
       layer.appendChild(f);
     }
   }
-  if(!RM){ drawGarland(); makeSnow(); }
+  function makeSparkles(){
+    var layer=document.createElement('div'); layer.className='snow'; layer.style.zIndex='4'; layer.style.pointerEvents='none';
+    var n = window.innerWidth < 640 ? 10 : 18;
+    for(var i=0;i<n;i++){
+      var sp=document.createElement('span'); sp.className='sparkle';
+      sp.style.left=(Math.random()*100).toFixed(2)+'%';
+      sp.style.top=(Math.random()*100).toFixed(2)+'%';
+      sp.style.animationDelay=(Math.random()*3.6).toFixed(2)+'s';
+      sp.style.animationDuration=(2.6+Math.random()*2.4).toFixed(2)+'s';
+      layer.appendChild(sp);
+    }
+    document.body.appendChild(layer);
+  }
+  function marqueeBulbs(){
+    document.querySelectorAll('.hero-poster .bulbs').forEach(function(strip){
+      var n = window.innerWidth < 640 ? 16 : 30;
+      for(var i=0;i<n;i++){
+        var b=document.createElement('i');
+        b.style.animationDelay=(Math.random()*2.8).toFixed(2)+'s';
+        b.style.animationDuration=(2.2+Math.random()*1.6).toFixed(2)+'s';
+        strip.appendChild(b);
+      }
+    });
+  }
+  if(!RM){ drawGarland(); makeSnow(); makeSparkles(); marqueeBulbs(); }
 
   /* ---------- фигурки ---------- */
   var CRITTERS = {
