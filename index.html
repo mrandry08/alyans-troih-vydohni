@@ -793,6 +793,30 @@ h2{position:relative}
     });
   }
 
+  /* тестовая оплата по коду TEST1 */
+  try {
+    var promo = (new URLSearchParams(location.search).get('promo') || '').toUpperCase();
+    if (promo === 'TEST1' && payBtn) {
+      var tb = document.createElement('a');
+      tb.href = '#';
+      tb.className = 'btn btn-ghost';
+      tb.style.marginTop = '10px';
+      tb.textContent = 'Тестовая оплата 10 ₽';
+      tb.addEventListener('click', function(ev){
+        ev.preventDefault();
+        payText('Открываем тестовую оплату...');
+        fetch('/pay-api/pay?code=TEST1', {method: 'POST'})
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            if (d && d.formUrl) { location.href = d.formUrl; return; }
+            throw new Error('no url');
+          })
+          .catch(function(){ payText('Тестовая оплата недоступна, попробуйте позже.', 'err'); });
+      });
+      payBtn.parentNode.insertBefore(tb, payBtn.nextSibling);
+    }
+  } catch(e) {}
+
   /* результат возврата с оплаты */
   try {
     var qp = new URLSearchParams(location.search);
