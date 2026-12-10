@@ -100,24 +100,11 @@ h2{font-size:clamp(28px,3.8vw,46px)}
 .panel{border:1px solid var(--line-soft);border-radius:18px;background:linear-gradient(170deg,rgba(255,210,150,.06),rgba(255,210,150,.015))}
 
 /* ============ HERO ============ */
-.hero{position:relative;min-height:clamp(460px,42vw,605px);display:flex;align-items:center;
-  padding:clamp(88px,10vh,120px) 0 clamp(36px,4vw,56px);overflow:hidden;background:#2A0712}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:38% 20%;filter:saturate(1.08) contrast(1.04)}
-.hero-bg::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(20,6,11,.94) 0%,rgba(20,6,11,.86) 20%,rgba(20,6,11,.55) 40%,rgba(20,6,11,.18) 58%,rgba(20,6,11,0) 74%,rgba(20,6,11,.30) 100%),
-             linear-gradient(180deg,rgba(20,6,11,.55) 0%,transparent 22%,transparent 64%,rgba(23,8,16,.98) 100%)}
-.hero-in{position:relative;z-index:2;width:100%}
-.hero-box{max-width:620px}
-.hero-date{display:inline-flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--gold-hi);margin:0 0 18px;padding:9px 17px;border:1px solid rgba(242,194,79,.45);border-radius:100px;
-  background:rgba(92,7,20,.55);box-shadow:0 0 24px -6px rgba(242,194,79,.35) inset}
-.hero-date i{display:block;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);font-style:normal}
-h1{font-size:clamp(38px,4.9vw,76px);line-height:.97;letter-spacing:-.01em}
-h1 em{font-style:italic;color:var(--gold);font-weight:400}
-.hero-sub2{font-family:var(--font-d);font-size:clamp(19px,1.7vw,25px);color:var(--gold-hi);margin:14px 0 0}
-.hero-lead{margin:12px 0 0;color:#F3E4D2;max-width:44ch;font-size:clamp(16px,.5vw + 15px,18px)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero{position:relative;padding:clamp(80px,9vh,104px) 0 clamp(10px,2vw,20px)}
+.hero-poster{margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(242,194,79,.4);
+  box-shadow:0 50px 100px -50px rgba(0,0,0,.95),0 0 90px -50px rgba(242,194,79,.55)}
+.hero-poster img{width:100%;height:auto;display:block}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(16px,2.4vw,26px)}
 
 /* ============ COUNTDOWN ============ */
 .countdown-bar{padding:0 0 clamp(10px,2vw,18px)}
@@ -177,20 +164,24 @@ h1 em{font-style:italic;color:var(--gold);font-weight:400}
 
 
 /* ============ BOOK ============ */
-.book{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(20px,3vw,44px);align-items:start}
-.price-card{padding:clamp(20px,2.6vw,30px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,rgba(227,188,124,.1),rgba(58,13,22,.5))}
-.price-num{font-family:var(--font-d);font-size:clamp(40px,4.4vw,56px);line-height:.95;color:var(--gold-hi);font-weight:600;white-space:nowrap}
+.book{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(16px,2.6vw,36px);align-items:start}
+.conditions-card{padding:clamp(20px,2.6vw,32px);border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(150deg,rgba(227,188,124,.12),rgba(58,13,22,.55))}
+.cond-price{padding-bottom:clamp(14px,2vw,20px);border-bottom:1px solid var(--line-soft)}
+.price-num{font-family:var(--font-d);font-size:clamp(40px,4.4vw,58px);line-height:.95;color:var(--gold-hi);font-weight:600;white-space:nowrap}
 .price-num span{font-size:.42em;color:var(--gold);margin-left:5px;position:relative;top:-.7em}
-.price-note{color:var(--muted);font-size:15px;margin:6px 0 18px}
-.price-rows{display:grid;gap:10px;border-top:1px solid var(--line-soft);padding-top:14px}
-.prow{display:flex;justify-content:space-between;gap:12px;font-size:15px}
-.prow span{color:var(--muted)}
-.prow b{font-weight:500}
-.pay-btn{width:100%;margin-top:16px}
+.price-note{color:var(--muted);font-size:15px;margin:8px 0 0}
+.cond-rows{display:grid;gap:clamp(12px,1.8vw,18px);padding:clamp(14px,2vw,20px) 0}
+.crow{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.45}
+.crow svg{width:18px;height:18px;flex:none;stroke:var(--gold);margin-top:2px}
+.crow b{font-weight:500;display:block}
+.crow span{color:var(--muted);font-size:14px;display:block;margin-top:2px}
+.crow-deadline{padding-top:clamp(10px,1.6vw,14px);border-top:1px solid var(--line-soft)}
+.crow-deadline b{color:var(--gold-hi)}
+.pay-btn{width:100%;margin-top:2px}
 .pay-status{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--muted);min-height:1px}
 .pay-status.ok{color:var(--gold-hi)}
 .pay-status.err{color:#FFC2C9}
-.deadline{display:inline-block;margin-top:16px;padding:7px 14px;border:1px dashed rgba(227,188,124,.5);border-radius:100px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .form-card{padding:clamp(18px,2.8vw,30px);border:1px solid rgba(242,194,79,.22);border-radius:18px;background:rgba(255,200,140,.05)}
 .field{margin-bottom:13px}
 .field label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
@@ -198,7 +189,7 @@ h1 em{font-style:italic;color:var(--gold);font-weight:400}
   font-family:var(--font-b);font-size:16px;font-weight:300;transition:border-color .3s var(--ease)}
 .field textarea{min-height:78px;resize:vertical}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
-.field input::placeholder,.field textarea::placeholder{color:rgba(188,169,156,.5)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(216,194,172,.5)}
 .field.has-error input,.field.has-error textarea{border-color:var(--red)}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.5;margin:14px 0 18px}
 .consent input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--gold);cursor:pointer}
@@ -206,16 +197,6 @@ h1 em{font-style:italic;color:var(--gold);font-weight:400}
 .form-status.err{display:block;border:1px solid rgba(192,36,58,.6);background:rgba(192,36,58,.12);color:#FFC2C9}
 .form-status.ok{display:block;border:1px solid rgba(227,188,124,.5);background:rgba(227,188,124,.1);color:var(--gold-hi)}
 .submit{width:100%}
-
-/* ============ VENUE ============ */
-.venue-card{padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(58,13,22,.7),rgba(14,7,9,.5))}
-.venue-card .vname{font-family:var(--font-d);font-size:clamp(34px,4.2vw,50px);line-height:1;letter-spacing:.06em}
-.venue-card address{font-style:normal;color:var(--muted);margin-top:10px;font-size:16px}
-.venue-rows{margin-top:20px;display:grid;gap:12px}
-.vrow{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
-.vrow svg{width:17px;height:17px;flex:none;stroke:var(--gold);margin-top:3px}
-.vrow b{font-weight:500;display:block}
-.vrow span{color:var(--muted);font-size:14.5px}
 
 /* ============ FAQ ============ */
 .faq{max-width:860px;margin:0 auto}
@@ -290,13 +271,10 @@ h2{position:relative}
   .header .btn{display:none}
   .bar{display:flex}
   .footer{padding-bottom:90px}
-  .hero{display:block;min-height:0;padding:72px 0 0}
-  .hero-bg{position:relative;inset:auto;height:clamp(190px,50vw,300px)}
-  .hero-bg img{object-position:50% 22%}
-  .hero-bg::after{background:linear-gradient(180deg,rgba(20,6,11,.2) 0%,transparent 34%,rgba(23,8,16,.9) 62%,rgba(23,8,16,1) 78%)}
-  .hero-in{padding:16px 0 0}
-  .hero-box{max-width:none}
-  .hero-date{font-size:10px;letter-spacing:.13em;padding:8px 14px;margin-bottom:14px}
+  .hero{padding:74px 0 6px}
+  .hero-poster{border-radius:14px}
+  .hero-actions{margin-top:16px}
+  .hero-actions .btn{width:100%}
   .about-grid,.book{grid-template-columns:1fr}
   .countdown-in{border-radius:18px}
   .runner{bottom:86px}
@@ -339,7 +317,7 @@ h2{position:relative}
     <span class="brand-txt"><b>Альянс троих</b><i>Организаторы вечера</i></span>
   </a>
   <nav class="nav" aria-label="Основная навигация">
-    <a href="#venue">Место и время</a>
+    <a href="#book">Условия участия</a>
     <a href="#program">Программа</a>
     <a href="#people">Организаторы</a>
     <a href="#faq">FAQ</a>
@@ -351,7 +329,7 @@ h2{position:relative}
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#venue">Место и время</a>
+  <a href="#book">Условия участия</a>
   <a href="#program">Программа</a>
   <a href="#people">Организаторы</a>
   <a href="#faq">FAQ</a>
@@ -361,22 +339,16 @@ h2{position:relative}
 <main id="top">
 <!-- ================= HERO ================= -->
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="img/team-square.jpg"><img src="img/team-wide.jpg" width="1800" height="676" alt="" fetchpriority="high"></picture></div>
-  <div class="garland" aria-hidden="true">
-    <svg viewBox="0 0 1440 110" preserveAspectRatio="none" id="garlandSvg"><path d="M0 16 Q 240 78 480 42 T 960 42 Q 1200 78 1440 16" fill="none" stroke="#3A2A22" stroke-width="1.4"/></svg>
-  </div>
-  <div class="wrap hero-in">
-    <div class="hero-box">
-      <p class="hero-date"><i></i>17 декабря · 17:00-22:00 · ресторан в центре</p>
-      <h1>Предприниматель,<br><em>выдохни!</em></h1>
-      <p class="hero-sub2">Предновогодний ужин своих</p>
-      <p class="hero-lead">Вечер для тех, кто весь год работал: без докладов и отчётов, с ужином, историями и танцами.</p>
-      <div class="hero-actions">
-        <a href="#book" class="btn">Забронировать место
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="#program" class="btn btn-ghost">Программа</a>
-      </div>
+  <div class="wrap">
+    <figure class="hero-poster reveal">
+      <img src="img/hero-poster.jpg" width="1600" height="1078" fetchpriority="high"
+           alt="Предприниматель, выдохни! Предновогодний ужин своих. 17 декабря">
+    </figure>
+    <div class="hero-actions reveal d1">
+      <a href="#book" class="btn">Забронировать место
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#program" class="btn btn-ghost">Программа</a>
     </div>
   </div>
 </section>
@@ -444,7 +416,7 @@ h2{position:relative}
       <div class="tl-item reveal"><div class="tl-time">17:00 - 17:30</div><div class="tl-body"><h3>Сбор гостей</h3><p>Приветствие, музыка и первые знакомства.</p></div></div>
       <div class="tl-item reveal"><div class="tl-time">17:30 - 17:45</div><div class="tl-body"><h3>Открытие</h3><p>Ведущий и идея вечера. Без длинных речей.</p></div></div>
       <div class="tl-item reveal"><div class="tl-time">17:45 - 18:15</div><div class="tl-body"><h3>Итоги года</h3><p>Что оставить в прошлом году, а что забрать с собой.</p><span class="tl-tag">без публичных разборов</span></div></div>
-      <div class="tl-item reveal"><div class="tl-time">18:15 - 18:55</div><div class="tl-body"><h3>Три инструмента</h3><p>Ольга, Андрей и Светлана - по 10 минут. Только рабочие приёмы.</p><p class="tl-extra"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l2.4 5.6L20 9.3l-4 4.2.9 6.1-4.9-2.8-4.9 2.8.9-6.1-4-4.2 5.6-.7L12 3z"/></svg>Анонс новой программы «Тотальная упаковка предпринимателя»</p><span class="tl-tag">деловая часть</span></div></div>
+      <div class="tl-item reveal"><div class="tl-time">18:15 - 18:55</div><div class="tl-body"><h3>Три инструмента</h3><p>Ольга, Андрей и Светлана - по 10 минут. Только рабочие приёмы.</p><span class="tl-tag">деловая часть</span></div></div>
       <div class="tl-item reveal"><div class="tl-time">18:55 - 19:45</div><div class="tl-body"><h3>Ужин</h3><p>Едим, знакомимся, разговариваем.</p></div></div>
       <div class="tl-item reveal"><div class="tl-time">19:45 - 20:20</div><div class="tl-body"><h3>Истории без фильтров</h3><p>Гости рассказывают про победы, провалы и выводы.</p></div></div>
       <div class="tl-item reveal"><div class="tl-time">20:20 - 20:40</div><div class="tl-body"><h3>Новогодний интерактив</h3><p>Квизы, конкурсы и адвент-календарь.</p><span class="tl-tag">праздник</span></div></div>
@@ -492,20 +464,43 @@ h2{position:relative}
   </div>
 </section>
 
-<!-- ================= BOOKING ================= -->
+<!-- ================= УСЛОВИЯ УЧАСТИЯ ================= -->
 <section class="section" id="book">
   <div class="wrap">
+    <div class="reveal" style="margin-bottom:clamp(16px,2.4vw,24px)">
+      <h2>Условия участия</h2>
+      <div class="head-line"></div>
+    </div>
+
     <div class="book">
       <div class="reveal">
-        <div class="price-card">
-          <div class="price-num">2 500<span>₽</span></div>
-          <p class="price-note">Ужин и вся программа вечера</p>
-          <div class="price-rows">
-            <div class="prow"><span>Дата</span><b>17 декабря, четверг</b></div>
-            <div class="prow"><span>Время</span><b>17:00 - 22:00</b></div>
-            <div class="prow"><span>Место</span><b>Ресторан в центре города</b></div>
+        <div class="conditions-card">
+          <div class="cond-price">
+            <div class="price-num">2 500<span>₽</span></div>
+            <p class="price-note">Ужин и вся программа вечера</p>
           </div>
-          <span class="deadline">Бронь до 15.12</span>
+          <div class="cond-rows">
+            <div class="crow">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <div><b>Ресторан в центре города</b><span>Екатеринбург</span></div>
+            </div>
+            <div class="crow">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+              <div><b>17 декабря, четверг</b><span>17:00 - 22:00</span></div>
+            </div>
+            <div class="crow">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              <div><b>Точный адрес пришлём после брони</b></div>
+            </div>
+            <div class="crow">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M6 4l4 4-2 3 5 5 3-2 4 4-3 3c-5 1-14-8-13-13l2-4z"/></svg>
+              <div><b>Праздничный дресс-код</b></div>
+            </div>
+            <div class="crow crow-deadline">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><b>Бронь до 15.12</b><span>Чтобы мы успели сориентироваться по столам и меню</span></div>
+            </div>
+          </div>
           <button type="button" class="btn pay-btn" id="payBtn">Оплатить 2 500 ₽
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
@@ -539,25 +534,6 @@ h2{position:relative}
         </button>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
       </form>
-    </div>
-  </div>
-</section>
-
-<!-- ================= VENUE ================= -->
-<section class="section" id="venue">
-  <div class="wrap">
-    <div class="reveal" style="margin-bottom:clamp(16px,2.4vw,24px)">
-      <h2>Место и время</h2>
-      <div class="head-line"></div>
-    </div>
-    <div class="venue-card reveal">
-      <div class="vname">Ресторан в центре</div>
-      <address>Екатеринбург</address>
-      <div class="venue-rows">
-        <div class="vrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg><div><b>17 декабря, четверг</b><span>Сбор с 17:00, финал в 22:00</span></div></div>
-        <div class="vrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Точный адрес пришлём после брони</b><span>Фуршет, приветствие и знакомства</span></div></div>
-        <div class="vrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M6 4l4 4-2 3 5 5 3-2 4 4-3 3c-5 1-14-8-13-13l2-4z"/></svg><div><b>Праздничный дресс-код</b><span>Тёмные тона, золото, хорошее настроение</span></div></div>
-      </div>
     </div>
   </div>
 </section>
@@ -612,7 +588,7 @@ h2{position:relative}
         <span class="brand-txt"><b>Альянс троих</b><i>Организаторы вечера</i></span>
       </div>
       <nav class="foot-links" aria-label="Навигация в подвале">
-        <a href="#venue">Место и время</a>
+        <a href="#book">Условия участия</a>
         <a href="#program">Программа</a>
         <a href="#people">Организаторы</a>
         <a href="#faq">FAQ</a>
