@@ -107,24 +107,37 @@ h2{font-size:clamp(28px,3.8vw,46px)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(16px,2.4vw,26px)}
 
 /* ============ COUNTDOWN ============ */
-.countdown-bar{padding:0 0 clamp(10px,2vw,18px)}
-.countdown-in{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap;
-  padding:clamp(12px,1.8vw,18px) clamp(14px,2.5vw,24px);border:1px solid var(--line);border-radius:100px;background:rgba(58,13,22,.35)}
-.cd-label{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.countdown-bar{padding:0 0 clamp(10px,1.6vw,16px)}
+.marquee{position:relative;border-radius:18px;border:1px solid rgba(242,194,79,.55);
+  background:linear-gradient(160deg,#8A0F23 0%,#5C0714 45%,#3A0610 100%);
+  box-shadow:inset 0 0 0 1px rgba(242,194,79,.16),0 0 46px -22px rgba(242,194,79,.75),0 18px 44px -30px #000}
+.marquee::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(242,194,79,.4);border-radius:12px;pointer-events:none}
+.marquee .bulbs{position:absolute;left:14px;right:14px;height:6px;pointer-events:none;
+  background-image:radial-gradient(circle,#FFE9B8 1.7px,transparent 2.1px);background-size:15px 6px;
+  filter:drop-shadow(0 0 4px rgba(255,214,120,.9));opacity:.95}
+.marquee .bulbs.top{top:2px}
+.marquee .bulbs.bot{bottom:2px}
+
+.countdown-in{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,26px);flex-wrap:wrap;
+  padding:clamp(12px,1.8vw,16px) clamp(14px,2.4vw,22px)}
+.cd-label{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);white-space:nowrap}
 .cd-label svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.6}
-.cd-parts{display:flex;align-items:baseline;gap:clamp(10px,2vw,18px)}
-.cd-part{display:flex;align-items:baseline;gap:5px}
-.cd-part b{font-family:var(--font-d);font-size:clamp(20px,2.2vw,26px);line-height:1;color:var(--cream);font-variant-numeric:tabular-nums}
-.cd-part span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cd-parts{display:flex;align-items:stretch;gap:clamp(6px,1.2vw,10px)}
+.cd-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-width:clamp(52px,6vw,74px);padding:7px clamp(4px,1vw,10px) 6px;border-radius:11px;
+  background:linear-gradient(165deg,rgba(25,6,12,.72),rgba(92,7,20,.55));
+  border:1px solid rgba(242,194,79,.45);box-shadow:inset 0 1px 0 rgba(255,226,163,.14),0 6px 16px -12px #000}
+.cd-cell b{font-family:var(--font-d);font-size:clamp(21px,2.3vw,27px);line-height:1;color:#FFF4E2;font-weight:600;font-variant-numeric:tabular-nums}
+.cd-cell span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 
 /* ============ FACTS ============ */
-.facts-wrap{padding:0 0 clamp(24px,4vw,40px)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border-radius:18px;overflow:hidden;border:1px solid rgba(242,194,79,.45);background:linear-gradient(160deg,rgba(170,16,40,.62),rgba(74,10,24,.6))}
-.fact{padding:clamp(16px,2.2vw,24px) clamp(14px,2vw,24px);border-right:1px solid var(--line-soft)}
+.facts-wrap{padding:0 0 clamp(22px,3.4vw,34px)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;padding:clamp(10px,1.4vw,14px) 0}
+.fact{padding:clamp(4px,.8vw,8px) clamp(14px,1.8vw,22px);border-right:1px solid rgba(242,194,79,.22);min-width:0}
 .fact:last-child{border-right:0}
-.fact small{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:8px}
-.fact b{font-family:var(--font-d);font-size:clamp(18px,1.8vw,25px);font-weight:500;display:block;line-height:1.2;color:#FFF7E8}
-.fact span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.fact small{display:block;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.fact b{font-family:var(--font-d);font-size:clamp(17px,1.6vw,22px);font-weight:500;display:block;line-height:1.15;color:#FFF7E8}
+.fact span{display:block;color:rgba(255,244,226,.68);font-size:13px;margin-top:2px}
 
 /* ============ REVEAL ============ */
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
@@ -284,13 +297,17 @@ h2{position:relative}
   h2 .perch{display:none}
 }
 @media (max-width:640px){
-  .facts{grid-template-columns:1fr 1fr}
-  .fact{border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:16px 14px}
+  .facts{grid-template-columns:1fr 1fr;padding:12px 0}
+  .fact{padding:6px 12px;border-bottom:1px solid rgba(242,194,79,.18)}
   .fact:nth-child(2n){border-right:0}
   .fact:nth-child(3),.fact:nth-child(4){border-bottom:0}
-  .fact small{font-size:9.5px;letter-spacing:.2em;margin-bottom:6px}
-  .fact b{font-size:18.5px;line-height:1.15}
-  .fact span{font-size:12.5px;margin-top:2px}
+  .fact small{font-size:9px;letter-spacing:.18em;margin-bottom:4px}
+  .fact b{font-size:17px;line-height:1.12}
+  .fact span{font-size:12px;margin-top:1px}
+  .countdown-in{padding:14px 12px;gap:10px;flex-direction:column}
+  .cd-parts{width:100%;justify-content:space-between}
+  .cd-cell{flex:1;min-width:0;padding:8px 4px 7px}
+  .cd-cell b{font-size:24px}
   .gains{grid-template-columns:1fr}
   .tl-item{grid-template-columns:1fr;gap:4px;padding:14px 0}
   .hero-actions .btn{width:100%}
@@ -366,17 +383,20 @@ h2{position:relative}
 <!-- ================= COUNTDOWN ================= -->
 <section class="countdown-bar">
   <div class="wrap">
-    <div class="countdown-in" id="countdown">
+    <div class="countdown-in marquee" id="countdown">
+      <span class="bulbs top" aria-hidden="true"></span>
+      <span class="bulbs bot" aria-hidden="true"></span>
       <span class="cd-label">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         До вечера осталось
       </span>
       <div class="cd-parts">
-        <span class="cd-part"><b id="cd-d">--</b><span>дн</span></span>
-        <span class="cd-part"><b id="cd-h">--</b><span>ч</span></span>
-        <span class="cd-part"><b id="cd-m">--</b><span>мин</span></span>
-        <span class="cd-part"><b id="cd-s">--</b><span>сек</span></span>
+        <span class="cd-cell"><b id="cd-d">--</b><span>дней</span></span>
+        <span class="cd-cell"><b id="cd-h">--</b><span>часов</span></span>
+        <span class="cd-cell"><b id="cd-m">--</b><span>минут</span></span>
+        <span class="cd-cell"><b id="cd-s">--</b><span>секунд</span></span>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -384,11 +404,14 @@ h2{position:relative}
 <!-- ================= FACTS ================= -->
 <section class="facts-wrap">
   <div class="wrap">
-    <div class="facts">
+    <div class="facts marquee">
+      <span class="bulbs top" aria-hidden="true"></span>
+      <span class="bulbs bot" aria-hidden="true"></span>
       <div class="fact"><small>Дата</small><b>17 декабря</b><span>2026, четверг</span></div>
       <div class="fact"><small>Время</small><b>17:00-22:00</b><span>Пять часов</span></div>
       <div class="fact"><small>Место</small><b>Ресторан в центре</b><span>Екатеринбург</span></div>
       <div class="fact"><small>Участие</small><b>2 500 ₽</b><span>Ужин включён</span></div>
+    </div>
     </div>
   </div>
 </section>
