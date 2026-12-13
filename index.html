@@ -234,6 +234,8 @@ width:34px;height:34px;border-radius:50%;
 .crow-deadline{padding-top:clamp(10px,1.6vw,14px);border-top:1px solid var(--line-soft)}
 .crow-deadline b{color:var(--gold-hi)}
 .pay-btn{width:100%;margin-top:2px}
+.pay-hint{margin:10px 0 0;font-size:13.5px;color:var(--muted);text-align:center}
+.form-note{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line-soft);font-size:14.5px;line-height:1.5;color:var(--gold-hi)}
 .pay-status{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--muted);min-height:1px}
 .pay-status.ok{color:var(--gold-hi)}
 .pay-status.err{color:#FFC2C9}
@@ -607,11 +609,13 @@ h2{position:relative}
           <button type="button" class="btn pay-btn" id="payBtn">Оплатить 2 500 ₽
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
+          <p class="pay-hint">Оплата сразу - место закрепляется за вами.</p>
           <p class="pay-status" id="payStatus" role="status" aria-live="polite"></p>
         </div>
       </div>
 
       <form class="form-card reveal d1" id="bookForm" novalidate>
+        <p class="form-note">Хотите сначала всё уточнить? Оставьте заявку - подтвердим место и пришлём ссылку на оплату.</p>
         <div class="field">
           <label for="name">Как вас зовут</label>
           <input id="name" name="name" type="text" placeholder="Имя и фамилия" autocomplete="name" required>
@@ -632,7 +636,7 @@ h2{position:relative}
           <input id="agree" name="agree" type="checkbox" required>
           <span>Согласен на обработку данных и связь по поводу вечера.</span>
         </label>
-        <button type="submit" class="btn submit">Забронировать место
+        <button type="submit" class="btn submit">Отправить заявку
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
@@ -1009,16 +1013,20 @@ h2{position:relative}
       payText('');
       var ref = '';
       try { ref = sessionStorage.getItem('vh_ref') || ''; } catch(e) {}
-      fetch('/pay-api/pay?ref=' + encodeURIComponent(ref), {method: 'POST'})
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
+      fetch('/pay-api/pay?ref=' + encodeURIComponent(ref), {method: 'POST', signal: ctrl ? ctrl.signal : undefined})
         .then(function(r){ return r.json(); })
+        .then(function(d){ clearTimeout(timer); return d; })
         .then(function(d){
           if(d && d.formUrl){ location.href = d.formUrl; return; }
           throw new Error(d && d.error ? d.error : 'no url');
         })
         .catch(function(){
+          clearTimeout(timer);
           payBtn.disabled = false;
           payBtn.innerHTML = old;
-          payText('Оплата онлайн сейчас недоступна. Оставьте заявку в форме ниже - пришлём ссылку на оплату.', 'err');
+          payText('Оплата онлайн сейчас недоступна. Оставьте заявку справа - пришлём ссылку на оплату.', 'err');
         });
     });
   }
@@ -1069,20 +1077,41 @@ h2{position:relative}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=document.getElementById('name'), phone=document.getElementById('phone'), agree=document.getElementById('agree');
+    var sphere=document.getElementById('sphere'), task=document.getElementById('task');
     var bad=[];
     if(!name.value.trim()||name.value.trim().length<2){ bad.push(name); setErr(name,true); } else setErr(name,false);
     if(phone.value.replace(/\D/g,'').length<10){ bad.push(phone); setErr(phone,true); } else setErr(phone,false);
     if(!agree.checked) bad.push(agree);
     status.className='form-status';
     if(bad.length){ status.className='form-status err'; status.textContent='Проверьте имя, контакт и согласие.'; if(bad[0].focus) bad[0].focus(); return; }
+
+    var ref=''; try { ref=sessionStorage.getItem('vh_ref')||''; } catch(err) {}
     var btn=form.querySelector('button[type="submit"]'), label=btn.innerHTML;
     btn.disabled=true; btn.textContent='Отправляем...';
-    setTimeout(function(){
-      btn.disabled=false; btn.innerHTML=label;
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
+
+    fetch('/pay-api/lead', {
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body:new URLSearchParams({name:name.value.trim(), phone:phone.value.trim(),
+        sphere:sphere.value.trim(), task:task.value.trim(), ref:ref}),
+      signal: ctrl ? ctrl.signal : undefined
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(!d || !d.ok) throw new Error('bad');
       status.className='form-status ok';
-      status.textContent='Спасибо! Заявка отправлена. Мы свяжемся и подтвердим место.';
+      status.textContent='Заявка у нас. Свяжемся, подтвердим место и пришлём ссылку на оплату.';
       form.reset();
-    },700);
+    })
+    .catch(function(){
+      status.className='form-status err';
+      status.textContent='Не удалось отправить. Попробуйте ещё раз или оплатите сразу - кнопка слева.';
+    })
+    .finally(function(){
+      clearTimeout(timer); btn.disabled=false; btn.innerHTML=label;
+    });
   });
 })();
 </script>
