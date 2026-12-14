@@ -28,6 +28,7 @@
   --pad:clamp(18px,5vw,64px); --max:1180px;
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(120% 85% at 50% 0%,#3E0B1A 0%,#1C0911 52%,#14060B 100%) fixed;color:var(--cream);font-family:var(--font-b);font-weight:300;
   font-size:clamp(18px,.45vw + 17px,20px);line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -240,6 +241,13 @@ width:34px;height:34px;border-radius:50%;
 .crow-deadline b{color:var(--gold-hi)}
 .pay-btn{width:100%;margin-top:2px}
 .pay-hint{margin:10px 0 0;font-size:13.5px;color:var(--muted);text-align:center}
+.pay-fields{margin-top:14px;padding:14px;border:1px solid var(--line-soft);border-radius:14px;background:rgba(10,5,7,.45);display:grid;gap:10px}
+.pay-fields[hidden]{display:none}
+.pay-fields-note{margin:0;font-size:13px;line-height:1.45;color:var(--gold-hi)}
+.pay-fields input{width:100%;padding:12px 14px;border-radius:11px;background:rgba(10,5,7,.7);border:1px solid var(--line-soft);color:var(--cream);font-family:var(--font-b);font-size:16px;font-weight:300}
+.pay-fields input:focus{outline:none;border-color:var(--gold)}
+.pay-fields input::placeholder{color:rgba(216,194,172,.5)}
+.pay-fields .btn{width:100%}
 .form-note{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line-soft);font-size:14.5px;line-height:1.5;color:var(--gold-hi)}
 .pay-status{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--muted);min-height:1px}
 .pay-status.ok{color:var(--gold-hi)}
@@ -643,6 +651,14 @@ h2{position:relative}
           <button type="button" class="btn pay-btn" id="payBtn">Оплатить 2 500 ₽
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
+          <div class="pay-fields" id="payFields" hidden>
+            <p class="pay-fields-note">Напишите имя и контакт - если оплата не пройдёт, мы сразу вам напишем и поможем.</p>
+            <input id="payName" type="text" placeholder="Имя" autocomplete="name">
+            <input id="payPhone" type="tel" placeholder="Телефон или Telegram" autocomplete="tel">
+            <button type="button" class="btn" id="payGo">Перейти к оплате
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
           <p class="pay-hint">Оплата сразу - место закрепляется за вами.</p>
           <p class="pay-status" id="payStatus" role="status" aria-live="polite"></p>
         </div>
@@ -952,29 +968,48 @@ h2{position:relative}
   function payText(t, cls){ if(payStatus){ payStatus.className = 'pay-status ' + (cls || ''); payStatus.textContent = t; } }
 
   if(payBtn){
+    var payFields = document.getElementById('payFields');
+    var payName = document.getElementById('payName');
+    var payPhone = document.getElementById('payPhone');
+    var payGo = document.getElementById('payGo');
+
     payBtn.addEventListener('click', function(){
-      payBtn.disabled = true;
-      var old = payBtn.innerHTML;
-      payBtn.textContent = 'Открываем оплату...';
-      payText('');
-      var ref = '';
-      try { ref = sessionStorage.getItem('vh_ref') || ''; } catch(e) {}
-      var ctrl = ('AbortController' in window) ? new AbortController() : null;
-      var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
-      fetch('/pay-api/pay?ref=' + encodeURIComponent(ref), {method: 'POST', signal: ctrl ? ctrl.signal : undefined})
-        .then(function(r){ return r.json(); })
-        .then(function(d){ clearTimeout(timer); return d; })
-        .then(function(d){
-          if(d && d.formUrl){ location.href = d.formUrl; return; }
-          throw new Error(d && d.error ? d.error : 'no url');
-        })
-        .catch(function(){
-          clearTimeout(timer);
-          payBtn.disabled = false;
-          payBtn.innerHTML = old;
-          payText('Оплата онлайн сейчас недоступна. Оставьте заявку справа - пришлём ссылку на оплату.', 'err');
-        });
+      if(payFields){
+        payFields.hidden = false;
+        payBtn.hidden = true;
+        if(payName) payName.focus();
+      }
     });
+
+    if(payGo){
+      payGo.addEventListener('click', function(){
+        var nm = (payName && payName.value.trim()) || '';
+        var ph = (payPhone && payPhone.value.trim()) || '';
+        if(nm.length < 2){ payText('Напишите имя - чтобы мы знали, к кому обращаться.', 'err'); payName.focus(); return; }
+        if(ph.replace(/\D/g,'').length < 10 && ph.length < 3){ payText('Оставьте телефон или ник в Telegram.', 'err'); payPhone.focus(); return; }
+        payGo.disabled = true;
+        var old = payGo.innerHTML;
+        payGo.textContent = 'Открываем оплату...';
+        payText('');
+        var ref = '';
+        try { ref = sessionStorage.getItem('vh_ref') || ''; } catch(e) {}
+        var ctrl = ('AbortController' in window) ? new AbortController() : null;
+        var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
+        fetch('/pay-api/pay?ref=' + encodeURIComponent(ref) + '&name=' + encodeURIComponent(nm) + '&phone=' + encodeURIComponent(ph), {method: 'POST', signal: ctrl ? ctrl.signal : undefined})
+          .then(function(r){ return r.json(); })
+          .then(function(d){ clearTimeout(timer); return d; })
+          .then(function(d){
+            if(d && d.formUrl){ location.href = d.formUrl; return; }
+            throw new Error('no url');
+          })
+          .catch(function(){
+            clearTimeout(timer);
+            payGo.disabled = false;
+            payGo.innerHTML = old;
+            payText('Оплата онлайн сейчас недоступна. Оставьте заявку справа - пришлём ссылку на оплату.', 'err');
+          });
+      });
+    }
   }
 
   /* тестовая оплата по коду TEST1 */
