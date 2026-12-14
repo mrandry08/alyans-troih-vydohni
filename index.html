@@ -346,8 +346,9 @@ h2{position:relative}
 }
 
 .snow{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-.snow i{position:absolute;top:-6vh;display:block;border-radius:50%;background:#FFF4E2;opacity:.5;animation:fall linear infinite}
-@keyframes fall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx,18px),112vh,0)}}
+.snow i{position:absolute;top:-8vh;display:block;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g stroke='%23FFF4E2' stroke-width='1.5' stroke-linecap='round' fill='none'><path d='M12 1.5v21M2.9 6.8l18.2 10.4M21.1 6.8L2.9 17.2'/><path d='M8.6 3.4L12 5.2l3.4-1.8M8.6 20.6L12 18.8l3.4 1.8'/><path d='M3.4 11.4L4.6 14.4M20.6 9.6l-1.2 3'/></g></svg>") center/contain no-repeat;
+  opacity:var(--op,.45);will-change:transform;animation:fall linear infinite}
+@keyframes fall{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(var(--dx,18px),118vh,0) rotate(var(--rot,180deg))}}
 
 /* ============ RESPONSIVE ============ */
 @media (max-width:1080px){
@@ -777,15 +778,16 @@ h2{position:relative}
   }
   function makeSnow(){
     var layer=document.createElement('div'); layer.className='snow'; document.body.appendChild(layer);
-    var n=window.innerWidth<640?18:36;
+    var n=window.innerWidth<640?14:28;
     for(var i=0;i<n;i++){
-      var f=document.createElement('i'), s=2+Math.random()*3.2;
+      var f=document.createElement('i'), sz=13+Math.random()*15;
       f.style.left=(Math.random()*100).toFixed(2)+'%';
-      f.style.width=s.toFixed(1)+'px'; f.style.height=s.toFixed(1)+'px';
-      f.style.opacity=(0.12+Math.random()*0.35).toFixed(2);
-      f.style.animationDuration=(12+Math.random()*14).toFixed(1)+'s';
-      f.style.animationDelay=(-Math.random()*20).toFixed(1)+'s';
-      f.style.setProperty('--dx',(Math.random()*120-60).toFixed(0)+'px');
+      f.style.width=sz.toFixed(1)+'px'; f.style.height=sz.toFixed(1)+'px';
+      f.style.setProperty('--op',(0.35+Math.random()*0.45).toFixed(2));
+      f.style.setProperty('--rot',((Math.random()<0.5?-1:1)*(120+Math.random()*300)).toFixed(0)+'deg');
+      f.style.animationDuration=(16+Math.random()*16).toFixed(1)+'s';
+      f.style.animationDelay=(-Math.random()*24).toFixed(1)+'s';
+      f.style.setProperty('--dx',(Math.random()*160-80).toFixed(0)+'px');
       layer.appendChild(f);
     }
   }
