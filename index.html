@@ -345,6 +345,10 @@ h2{position:relative}
   100%{transform:translateY(-11px) rotate(3deg) scaleY(1.03)}
 }
 
+.snow{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-6vh;display:block;border-radius:50%;background:#FFF4E2;opacity:.5;animation:fall linear infinite}
+@keyframes fall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx,18px),112vh,0)}}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width:1080px){
   .people{grid-template-columns:1fr}
